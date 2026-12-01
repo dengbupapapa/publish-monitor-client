@@ -618,15 +618,15 @@ function openDetail(record) {
 }
 
 .summary-added {
-  color: #6fdc8c;
+  color: #52c41a;
 }
 
 .summary-removed {
-  color: #ff8b8b;
+  color: #ff4d4f;
 }
 
 .summary-replaced {
-  color: #ffd28a;
+  color: #faad14;
 }
 
 .summary-same {

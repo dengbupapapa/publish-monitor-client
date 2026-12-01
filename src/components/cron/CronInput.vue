@@ -121,7 +121,7 @@ const upcoming = computed(() =>
 }
 
 .hint-error {
-  color: #ff8b8b;
+  color: #ff4d4f;
 }
 
 .hint-muted {

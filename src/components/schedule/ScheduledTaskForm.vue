@@ -153,7 +153,7 @@ defineExpose({ submit, applyServerError })
 <style scoped>
 .form-error {
   margin: 0 0 12px;
-  color: #ff8b8b;
+  color: #ff4d4f;
   font-size: 12px;
 }
 </style>

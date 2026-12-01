@@ -1,10 +1,10 @@
 <script setup>
 import { theme } from 'ant-design-vue'
 
-// 暗色外壳：列表页与详情页共用一套配色，对照区的语义色也从这里取，
-// 避免出现「一半 antd、一半自绘」的两套暗色。
+// 亮色外壳：列表页与详情页共用一套配色，对照区的语义色也从这里取，
+// 避免出现「一半 antd、一半自绘」的两套配色。
 const appTheme = {
-  algorithm: theme.darkAlgorithm,
+  algorithm: theme.defaultAlgorithm,
   token: {
     colorPrimary: '#4c8ef7',
     borderRadius: 6,
