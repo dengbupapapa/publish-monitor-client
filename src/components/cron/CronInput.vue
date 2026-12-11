@@ -36,8 +36,9 @@ const upcoming = computed(() =>
 
 <template>
   <div class="cron-input">
-    <!-- dark 祖先 + theme="ant" 命中库内置的 .dark .ant 主题（下拉菜单白底问题） -->
-    <div class="cron-picker-theme dark">
+    <!-- 亮色祖先 + theme="ant" 命中库内置 .ant 亮色主题（白底菜单 + antd 阴影圆角）；
+         不要再加 dark，那会命中 .dark .ant .cl-menu，把下拉菜单重新压成 #1f1f1f 黑底 -->
+    <div class="cron-picker-theme">
       <CronLight
         class="cron-picker"
         :model-value="modelValue"
