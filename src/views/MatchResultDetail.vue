@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { isAbort } from '@/api/http'
 import { getMatchResultPreview } from '@/api/matchResults'
 import DiffWorkspace from '@/components/diff/DiffWorkspace.vue'
+import { toRenderOffsets } from '@/diff/coords'
 import { buildRecordViews, collectSpans } from '@/diff/records'
 import { renderSide } from '@/diff/render'
 import { alignmentEntries, planLayout } from '@/diff/rows'
@@ -65,7 +66,10 @@ const view = computed(() => {
   const article = data.article || {}
   const bodies = { reference: article.reference_body || '', input: article.input_body || '' }
 
-  const records = buildRecordViews(data.records, data.ranges, bodies)
+  // 后端坐标以 Unicode 码点计，下游渲染链路以 UTF-16 码元为下标，进链路前换算一次
+  const offsets = toRenderOffsets(data.ranges, data.alignment, bodies)
+
+  const records = buildRecordViews(data.records, offsets.ranges, bodies)
   const sides = {
     reference: renderSide(bodies.reference, collectSpans(records, 'reference')),
     input: renderSide(bodies.input, collectSpans(records, 'input')),
@@ -76,7 +80,7 @@ const view = computed(() => {
     inpBlocks: sides.input.atoms,
     refOk: sides.reference.blocksOk,
     inpOk: sides.input.blocksOk,
-    alignment: alignmentEntries(data.alignment),
+    alignment: alignmentEntries(offsets.alignment),
   })
 
   return { article, records, sides, rows: layout.rows, reason: layout.reason }

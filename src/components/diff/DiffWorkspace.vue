@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import DiffRow from './DiffRow.vue'
 import RecordCard from './RecordCard.vue'
+import { codepointLength } from '@/diff/coords'
 import { buildRowTags } from '@/diff/rowTags'
 import { drawWires } from '@/diff/wires'
 
@@ -57,7 +58,8 @@ const recordCountText = computed(() => {
 function sideMeta(side) {
   const body = props.article[`${side}_body`] || ''
   const marks = props.records.reduce((sum, record) => sum + record[side].count, 0)
-  return `${body.length} 字符 · ${marks} 处差异`
+  // 字符数按码点计数，与差异坐标同一口径
+  return `${codepointLength(body)} 字符 · ${marks} 处差异`
 }
 
 const refMeta = computed(() => sideMeta('reference'))
