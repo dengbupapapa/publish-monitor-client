@@ -6,6 +6,7 @@
  * 会把 Markdown 结构撑裂，宁可少标一处。
  */
 
+import { lexBlocks } from './blocks.js'
 import {
   AT_LINE_START,
   BLANK_LINE,
@@ -13,6 +14,15 @@ import {
   LINK_SPAN,
   STARTS_BLOCK_AT,
 } from './constants.js'
+
+/** 位置是否落在只含空格/制表符的空行上。 */
+function onBlankLine(body, pos) {
+  if (pos < 0 || pos > body.length) return false
+  const lineStart = body.lastIndexOf('\n', pos - 1) + 1
+  let lineEnd = body.indexOf('\n', pos)
+  if (lineEnd < 0) lineEnd = body.length
+  return !/[^ \t]/.test(body.slice(lineStart, lineEnd))
+}
 
 /**
  * 判断区间能否安全地包进行内 `<mark>`。
@@ -27,6 +37,8 @@ export function unsafeReason(body, start, end) {
 
   const segment = body.slice(start, end)
   if (BLANK_LINE.test(segment)) return '区间内含空行，会跨段落'
+  if (/^[\r\n]|[\r\n]$/.test(segment)) return '区间边界包含换行，会改变分段'
+  if (onBlankLine(body, start) || onBlankLine(body, end)) return '区间边界落在空行上'
   if (AT_LINE_START.test(segment)) return '区间内换行后跟块标记'
   if ((start === 0 || body[start - 1] === '\n') && STARTS_BLOCK_AT.test(body.slice(start))) {
     return '区间起点落在行首块标记上'
@@ -50,7 +62,9 @@ export function unsafeReason(body, start, end) {
   while (match) {
     const targetStart = match.index + match[0].lastIndexOf('](') + 2
     const targetEnd = targetStart + match[2].length
-    if (targetStart < end && targetEnd > start && !(start <= targetStart && end >= targetEnd)) {
+    const overlaps = targetStart < end && targetEnd > start
+    const touchesEdge = start === targetEnd || end === targetStart
+    if ((overlaps || touchesEdge) && !(start <= targetStart && end >= targetEnd)) {
       return '区间边界切断链接地址'
     }
     match = LINK_SPAN.exec(body)
@@ -120,4 +134,46 @@ export function injectMarks(body, blocks) {
     out = out.slice(0, block.start) + '<mark' + attrs + '>' + out.slice(block.start, block.end) + '</mark>' + out.slice(block.end)
   }
   return out
+}
+
+/**
+ * 生成稳定可注入块：候选块必须落在单个顶层块内容区内，
+ * 即不允许跨块边界或占用块尾空白/换行。
+ *
+ * @param {string} body 正文
+ * @param {Array} spans 该侧差异区间
+ * @param {Array<{start:number,end:number}>|null} blockSpans `lexBlocks` 的顶层块区间
+ * @returns {Array} 可注入块
+ */
+export function planStableInjections(body, spans, blockSpans) {
+  const source = body || ''
+  if (!Array.isArray(blockSpans)) return buildInjectPlan(source, spans || []).blocks
+  if (!blockSpans.length) return []
+
+  const zones = blockSpans
+    .map((span) => ({
+      start: span.start,
+      end: span.start + source.slice(span.start, span.end).replace(/\s+$/, '').length,
+    }))
+    .filter((zone) => zone.end > zone.start)
+
+  const { blocks } = buildInjectPlan(source, spans || [])
+  const candidates = blocks.filter((block) =>
+    zones.some((zone) => block.start >= zone.start && block.end <= zone.end),
+  )
+  if (!candidates.length) return []
+
+  const countMatches = (planned) => {
+    const injected = lexBlocks(injectMarks(source, planned))
+    return Boolean(injected) && injected.length === blockSpans.length
+  }
+  if (countMatches(candidates)) return candidates
+
+  // 仍出现块数漂移时逐块试注入，只保留不改变顶层块数的块
+  const accepted = []
+  for (const block of candidates) {
+    const trial = [...accepted, block]
+    if (countMatches(trial)) accepted.push(block)
+  }
+  return accepted
 }

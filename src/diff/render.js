@@ -10,7 +10,7 @@ import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 
 import { lexBlocks, orderedStartValue, planAtomEntries } from './blocks.js'
-import { buildInjectPlan, injectMarks } from './inject.js'
+import { injectMarks, planStableInjections } from './inject.js'
 
 /** 顶层子节点的最小描述，喂给纯函数 `planAtomEntries`。 */
 function describeChildren(container) {
@@ -67,8 +67,9 @@ function applyAtoms(container, plan, spans) {
  */
 export function renderSide(body, spans) {
   const source = body || ''
-  const { blocks: injectPlan } = buildInjectPlan(source, spans || [])
-  const html = marked.parse(injectMarks(source, injectPlan), { gfm: true, breaks: false })
+  const lexSpans = lexBlocks(source)
+  const injectBlocks = planStableInjections(source, spans || [], lexSpans)
+  const html = marked.parse(injectMarks(source, injectBlocks), { gfm: true, breaks: false })
 
   // 消毒交给 DOMPurify：脚本与内联事件不执行，`mark` 与 `data-*` 保留；
   // 下面写入 DOM 的内容都是这份消毒结果，不再直接碰原文
@@ -94,7 +95,6 @@ export function renderSide(body, spans) {
     image.setAttribute('referrerpolicy', 'no-referrer')
   }
 
-  const lexSpans = lexBlocks(source)
   const atomPlan = planAtomEntries(describeChildren(holder))
   const fallback = [{ start: 0, end: source.length, html: holder.innerHTML }]
 
