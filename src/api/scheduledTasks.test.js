@@ -88,16 +88,16 @@ test('validateForm 缺字段时报错，job_type 与 biz_scope 为必填', () =>
     job_type: '请选择任务类型',
   })
   assert.deepEqual(validateForm({ name: '任务', job_type: 'article_diff', cron: '0 8 * * *' }), {
-    biz_scope: '请输入账号',
+    biz_scope: '请输入公众号',
   })
   assert.deepEqual(validateForm({ name: '任务', job_type: 'article_diff', cron: '0 8 * * *', biz_scope: '   ' }), {
-    biz_scope: '请输入账号',
+    biz_scope: '请输入公众号',
   })
   assert.deepEqual(validateForm({}), {
     name: '请输入任务名称',
     job_type: '请选择任务类型',
     cron: '请输入合法的任务规则（五段式：分 时 日 月 周）',
-    biz_scope: '请输入账号',
+    biz_scope: '请输入公众号',
   })
 })
 

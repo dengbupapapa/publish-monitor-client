@@ -124,12 +124,12 @@ test('changeSummary 出现未知方向时退为总数', () => {
   assert.equal(result.text, '3 处')
 })
 
-test('changeSummary 未匹配与内部稿件缺失都判为疑似未审', () => {
+test('changeSummary 未匹配与内部稿件缺失都判为疑似审核未完成', () => {
   const unmatched = changeSummary(item({ matched: 0, reference: null }))
   assert.equal(unmatched.tone, 'suspectedUnreviewed')
-  assert.equal(unmatched.text, '疑似未审')
+  assert.equal(unmatched.text, '疑似审核未完成')
   assert.notEqual(unmatched.hint, '')
-  assert.equal(changeSummary(item({ reference: null })).text, '疑似未审')
+  assert.equal(changeSummary(item({ reference: null })).text, '疑似审核未完成')
 })
 
 test('changeSummary 匹配态未知判为未完成比对', () => {

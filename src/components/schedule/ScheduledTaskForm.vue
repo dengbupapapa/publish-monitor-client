@@ -126,7 +126,7 @@ defineExpose({ submit, applyServerError })
     </a-form-item>
 
     <a-form-item
-      label="账号"
+      label="公众号"
       required
       :validate-status="errors.biz_scope ? 'error' : ''"
       :help="errors.biz_scope"
@@ -135,7 +135,7 @@ defineExpose({ submit, applyServerError })
         v-model:value="form.biz_scope"
         :maxlength="128"
         :disabled="submitting"
-        placeholder="请输入账号"
+        placeholder="请输入公众号"
       />
     </a-form-item>
 

@@ -114,7 +114,7 @@ export function validateForm(form = {}) {
   if (!normalizeName(form.name)) errors.name = '请输入任务名称'
   if (!String(form.job_type ?? '').trim()) errors.job_type = '请选择任务类型'
   if (!isValidCron(form.cron)) errors.cron = '请输入合法的任务规则（五段式：分 时 日 月 周）'
-  if (!String(form.biz_scope ?? '').trim()) errors.biz_scope = '请输入账号'
+  if (!String(form.biz_scope ?? '').trim()) errors.biz_scope = '请输入公众号'
   return errors
 }
 

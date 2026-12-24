@@ -352,7 +352,9 @@ const pagination = computed(() => ({
 const columns = [
   { title: '编号', key: 'ordinal', width: 72 },
   { title: '发布稿件名', key: 'input', ellipsis: true },
-  { title: '内部稿件名', key: 'reference', ellipsis: true },
+  { title: '发布时间', key: 'source_post_time', width: 170 },
+  { title: '审核完成稿件名', key: 'reference', ellipsis: true },
+  { title: '审核完成时间', key: 'source_complete_time', width: 170 },
   { title: '结果', key: 'result', width: 180 },
   { title: '状态', key: 'status', width: 96 },
   { title: '创建时间', key: 'created_at', width: 170 },
@@ -394,7 +396,7 @@ const emptyDescription = computed(() => {
   if (errorMessage.value) return '暂时无法获取数据'
   // 该组合按后端契约恒为空集：说清是「没有交集」，别让人以为没数据
   if (attentionOnly.value && state.value.matched === '2') {
-    return '「未知」匹配态下不存在疑似未审或有差异的结论'
+    return '「未知」匹配态下不存在疑似审核未完成或有差异的结论'
   }
   // 关键词是使用者自己能改的条件，必须与「真的没有数据」区分开
   if (state.value.keyword) {
@@ -461,7 +463,7 @@ function openDetail(record) {
           title="未匹配到内部稿，或匹配成功且存在差异；两侧完全一致与未完成比对不在其中"
           @change="onScopeChange"
         >
-          仅看疑似未审或有差异
+          仅看疑似审核未完成或有差异
         </a-checkbox>
       </div>
     </header>
@@ -484,7 +486,7 @@ function openDetail(record) {
       :data-source="errorMessage ? [] : rows"
       :loading="loading"
       :pagination="pagination"
-      :scroll="{ x: 1000 }"
+      :scroll="{ x: 1360 }"
       :row-key="(record) => record.id"
       size="middle"
       @change="onTableChange"
@@ -502,7 +504,7 @@ function openDetail(record) {
 
         <template v-else-if="column.key === 'reference'">
           <span v-if="record.reference && record.reference.title">{{ record.reference.title }}</span>
-          <span v-else class="placeholder">（无内部稿件）</span>
+          <span v-else class="placeholder">未找到审核完成稿件</span>
         </template>
 
         <template v-else-if="column.key === 'input'">
@@ -514,6 +516,14 @@ function openDetail(record) {
           >
             {{ record.input.title || '（无标题）' }}
           </a>
+        </template>
+
+        <template v-else-if="column.key === 'source_post_time'">
+          <span class="time">{{ formatTime(record.input?.source_post_time) }}</span>
+        </template>
+
+        <template v-else-if="column.key === 'source_complete_time'">
+          <span class="time">{{ formatTime(record.reference?.source_complete_time) }}</span>
         </template>
 
         <template v-else-if="column.key === 'result'">
