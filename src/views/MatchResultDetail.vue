@@ -83,7 +83,14 @@ const view = computed(() => {
     alignment: alignmentEntries(offsets.alignment),
   })
 
-  return { article, records, sides, rows: layout.rows, reason: layout.reason }
+  return {
+    bizScope: String(data.biz_scope ?? '').trim(),
+    article,
+    records,
+    sides,
+    rows: layout.rows,
+    reason: layout.reason,
+  }
 })
 
 function backToList() {
@@ -96,6 +103,9 @@ function backToList() {
   <div class="detail-page">
     <header class="detail-head">
       <a-button type="link" size="small" @click="backToList">← 返回列表</a-button>
+      <span v-if="view" class="detail-meta detail-account" :title="view.bizScope || undefined">
+        公众号：{{ view.bizScope || '—' }}
+      </span>
       <span v-if="view?.article.coordinate_version" class="detail-meta">
         坐标版本 v{{ view.article.coordinate_version }}
       </span>
@@ -165,6 +175,13 @@ function backToList() {
 .detail-meta {
   color: var(--pm-muted);
   font-size: 12px;
+}
+
+.detail-account {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .detail-body {

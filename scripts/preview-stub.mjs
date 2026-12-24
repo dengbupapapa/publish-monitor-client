@@ -31,6 +31,9 @@ const FIXTURES = [
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../src/diff/fixtures/${file}`, import.meta.url), 'utf8'))
 
 const pages = new Map(FIXTURES.map(({ id, file }) => [id, read(file)]))
+// 保留一份只读样本：列表循环行会把 pages 里的原样本 id 覆盖（如 index=1 时 9002 + 1 = 9003），
+// 若直接从 pages 取数，后续 fixture 会拿到被覆盖成别的样本的 page。
+const sources = new Map(pages)
 
 // 设 STUB_SPEECH=1 时给前三条记录注入言论/非正文样本，用于验收新类别展示；缺省不改样本
 const SPEECH_SAMPLES = [
@@ -49,9 +52,10 @@ const TOTAL_ROWS = Math.max(FIXTURES.length, Number(process.env.STUB_TOTAL_ROWS)
 // 超出样本数量的行循环复用样本，并各自获得唯一 id，让分页与详情跳转能一起验收。
 // 时间按三种形态循环：发布早于审核完成（出标记）、晚于审核完成（不出标记）、
 // 内部稿件缺失（不出标记）。
+// 公众号名直接取各 fixture 顶层的 `biz_scope`：三份样本分别为有值、超长与空串。
 const rows = Array.from({ length: TOTAL_ROWS }, (_, index) => {
   const fixture = FIXTURES[index % FIXTURES.length]
-  const page = pages.get(fixture.id)
+  const page = sources.get(fixture.id)
   const id = String(Number(fixture.id) + index)
   pages.set(id, page)
   const mode = index % 3
@@ -61,6 +65,7 @@ const rows = Array.from({ length: TOTAL_ROWS }, (_, index) => {
     matched: mode === 2 ? 0 : 1,
     status: 'completed',
     coordinate_version: page.article.coordinate_version,
+    biz_scope: page.biz_scope,
     created_at: `2026-11-23T10:${String(index).padStart(2, '0')}:00`,
     reference:
       mode === 2

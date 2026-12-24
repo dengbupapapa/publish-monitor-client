@@ -351,6 +351,7 @@ const pagination = computed(() => ({
 
 const columns = [
   { title: '编号', key: 'ordinal', width: 72 },
+  { title: '公众号名', key: 'account', width: 150, ellipsis: true },
   { title: '发布稿件名', key: 'input', ellipsis: true },
   { title: '发布时间', key: 'source_post_time', width: 170 },
   { title: '审核完成稿件名', key: 'reference', ellipsis: true },
@@ -383,6 +384,11 @@ function formatTime(value) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return String(value)
   return date.toLocaleString('zh-CN', { hour12: false })
+}
+
+// 公众号名取列表项顶层返回的 biz_scope，缺失或空白时由模板回落占位符
+function accountName(record) {
+  return String(record?.biz_scope ?? '').trim()
 }
 
 function isEnterable(record) {
@@ -486,7 +492,7 @@ function openDetail(record) {
       :data-source="errorMessage ? [] : rows"
       :loading="loading"
       :pagination="pagination"
-      :scroll="{ x: 1420 }"
+      :scroll="{ x: 1580 }"
       :row-key="(record) => record.id"
       size="middle"
       @change="onTableChange"
@@ -494,6 +500,13 @@ function openDetail(record) {
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'ordinal'">
           <span class="mono" :title="`结论 #${record.id}`">{{ record.ordinal }}</span>
+        </template>
+
+        <template v-else-if="column.key === 'account'">
+          <span v-if="accountName(record)" class="account" :title="accountName(record)">
+            {{ accountName(record) }}
+          </span>
+          <span v-else class="placeholder">—</span>
         </template>
 
         <template v-else-if="column.key === 'status'">
@@ -608,6 +621,15 @@ function openDetail(record) {
 
 .mono {
   font-family: ui-monospace, Consolas, 'Courier New', monospace;
+}
+
+.account {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 .placeholder,
