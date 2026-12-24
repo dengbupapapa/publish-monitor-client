@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { isAbort } from '@/api/http'
 import { DEFAULT_LIMIT, KEYWORD_MAX_LENGTH, listMatchResults, listRunBizScopeOptions, listRunJobTypes, normalizeBizScope, normalizeJobType, normalizeKeyword, WARN_SCOPE } from '@/api/matchResults'
 import { KIND_LABELS, STATUS_COLORS, STATUS_LABELS } from '@/diff/constants'
-import { changeSummary } from '@/diff/records'
+import { changeSummary, isPostBeforeReview } from '@/diff/records'
 import { readAttentionOnly, writeAttentionOnly } from '@/stores/listPrefs'
 
 const route = useRoute()
@@ -519,7 +519,10 @@ function openDetail(record) {
         </template>
 
         <template v-else-if="column.key === 'source_post_time'">
-          <span class="time">{{ formatTime(record.input?.source_post_time) }}</span>
+          <div class="time-cell">
+            <span class="time">{{ formatTime(record.input?.source_post_time) }}</span>
+            <a-tag v-if="isPostBeforeReview(record)" color="gold" class="early-tag">早于审核完成时间</a-tag>
+          </div>
         </template>
 
         <template v-else-if="column.key === 'source_complete_time'">
@@ -618,6 +621,21 @@ function openDetail(record) {
 
 .time {
   color: var(--pm-muted);
+}
+
+.time-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.time-cell .time {
+  white-space: nowrap;
+}
+
+.early-tag {
+  margin: 0;
 }
 
 .summary {

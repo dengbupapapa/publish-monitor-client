@@ -6,6 +6,7 @@ import {
   changeSummary,
   collectSpans,
   groupRanges,
+  isPostBeforeReview,
   sliceSummary,
   summarizeChanges,
 } from './records.js'
@@ -151,4 +152,33 @@ test('changeSummary 仅匹配成功且已完成且无记录才是一致', () => 
   assert.equal(result.tone, 'same')
   assert.equal(result.text, '一致')
   assert.deepEqual(result.parts, [])
+})
+
+const timedItem = (post, complete, patch = {}) => ({
+  matched: 1,
+  status: 'completed',
+  input: { source_post_time: post },
+  reference: complete === null ? null : { source_complete_time: complete },
+  ...patch,
+})
+
+test('isPostBeforeReview 只在发布严格早于审核完成时为真', () => {
+  assert.equal(isPostBeforeReview(timedItem('2026-11-20T09:00:00', '2026-11-21T10:00:00')), true)
+  assert.equal(isPostBeforeReview(timedItem('2026-11-21T10:00:00', '2026-11-21T10:00:00')), false)
+  assert.equal(isPostBeforeReview(timedItem('2026-11-21T10:00:01', '2026-11-21T10:00:00')), false)
+})
+
+test('isPostBeforeReview 内部稿件缺失或时间无效时不为真', () => {
+  assert.equal(isPostBeforeReview(timedItem('2026-11-20T09:00:00', null)), false)
+  assert.equal(isPostBeforeReview(timedItem(null, '2026-11-21T10:00:00')), false)
+  assert.equal(isPostBeforeReview(timedItem('', '2026-11-21T10:00:00')), false)
+  assert.equal(isPostBeforeReview(timedItem('not-a-date', '2026-11-21T10:00:00')), false)
+  assert.equal(isPostBeforeReview(timedItem('2026-11-20T09:00:00', 'not-a-date')), false)
+  assert.equal(isPostBeforeReview({}), false)
+})
+
+test('isPostBeforeReview 不依赖匹配态与核查状态', () => {
+  const base = timedItem('2026-11-20T09:00:00', '2026-11-21T10:00:00')
+  assert.equal(isPostBeforeReview({ ...base, matched: 0, status: 'pending', records: [] }), true)
+  assert.equal(isPostBeforeReview({ ...base, matched: 2, status: 'failed' }), true)
 })

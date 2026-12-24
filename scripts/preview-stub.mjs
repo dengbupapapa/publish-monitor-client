@@ -36,21 +36,36 @@ const TOTAL_ROWS = Math.max(FIXTURES.length, Number(process.env.STUB_TOTAL_ROWS)
 
 // 列表行按真实接口的条目形状拼：记录只带变化方向，够 `changeSummary` 出计数。
 // 超出样本数量的行循环复用样本，并各自获得唯一 id，让分页与详情跳转能一起验收。
+// 时间按三种形态循环：发布早于审核完成（出标记）、晚于审核完成（不出标记）、
+// 内部稿件缺失（不出标记）。
 const rows = Array.from({ length: TOTAL_ROWS }, (_, index) => {
   const fixture = FIXTURES[index % FIXTURES.length]
   const page = pages.get(fixture.id)
   const id = String(Number(fixture.id) + index)
   pages.set(id, page)
+  const mode = index % 3
 
   return {
     id,
-    matched: 1,
+    matched: mode === 2 ? 0 : 1,
     status: 'completed',
     coordinate_version: page.article.coordinate_version,
     created_at: `2026-11-23T10:${String(index).padStart(2, '0')}:00`,
-    reference: { id: `ref-${id}`, title: page.article.reference_title },
-    input: { id: `inp-${id}`, business_id: `https://example.com/${id}`, title: page.article.input_title },
-    records: page.records.map((record) => ({ change_kind: record.change_kind })),
+    reference:
+      mode === 2
+        ? null
+        : {
+            id: `ref-${id}`,
+            title: page.article.reference_title,
+            source_complete_time: '2026-11-23T10:00:00',
+          },
+    input: {
+      id: `inp-${id}`,
+      business_id: `https://example.com/${id}`,
+      title: page.article.input_title,
+      source_post_time: mode === 1 ? '2026-11-23T12:00:00' : '2026-11-23T09:00:00',
+    },
+    records: mode === 2 ? [] : page.records.map((record) => ({ change_kind: record.change_kind })),
   }
 })
 

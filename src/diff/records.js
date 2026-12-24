@@ -175,3 +175,33 @@ export function changeSummary(record = {}) {
   if (status === 'failed') return resultOf('failed')
   return resultOf('same')
 }
+
+/**
+ * 把时间取值解析成毫秒时间戳；空值与无法解析的值返回 null。
+ *
+ * 解析方式与列表页 `formatTime()` 一致，保证「显示的时间」与「比较的时间」同源。
+ *
+ * @param {unknown} value
+ * @returns {number|null}
+ */
+function toTimeMs(value) {
+  if (value === null || value === undefined || value === '') return null
+  const time = new Date(value).getTime()
+  return Number.isNaN(time) ? null : time
+}
+
+/**
+ * 判断发布稿件的发布时间是否严格早于内部稿件的审核完成时间。
+ *
+ * 只看两侧原始时间戳，与匹配态、核查状态无关；任一侧缺失或无法解析、
+ * 内部稿件缺失（`reference` 为 null）或两侧相等时返回 false。
+ *
+ * @param {{input?:{source_post_time?:unknown}, reference?:{source_complete_time?:unknown}|null}} record 列表条目
+ * @returns {boolean}
+ */
+export function isPostBeforeReview(record = {}) {
+  const post = toTimeMs(record?.input?.source_post_time)
+  const complete = toTimeMs(record?.reference?.source_complete_time)
+  if (post === null || complete === null) return false
+  return post < complete
+}
