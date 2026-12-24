@@ -10,6 +10,10 @@
   --pm-added: #52c41a;
   --pm-removed: #ff4d4f;
   --pm-replaced: #faad14;
+  /* 言论与非正文判定的主题色：深红与删除区分，暗黄与修改区分 */
+  --pm-speech-risky: #cf1322;
+  --pm-speech-unclear: #d4b106;
+  --pm-non-body: #8c8c8c;
   --pm-accent: #4c8ef7;
   /* 对照区中缝宽度，行与表头共用 */
   --pm-gutter: 56px;

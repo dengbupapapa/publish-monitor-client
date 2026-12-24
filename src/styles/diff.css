@@ -152,6 +152,21 @@
   border-color: var(--pm-replaced);
 }
 
+.row-tag.speechRisky {
+  color: var(--pm-speech-risky);
+  border-color: var(--pm-speech-risky);
+}
+
+.row-tag.speechUnclear {
+  color: var(--pm-speech-unclear);
+  border-color: var(--pm-speech-unclear);
+}
+
+.row-tag.nonBody {
+  color: var(--pm-non-body);
+  border-color: var(--pm-non-body);
+}
+
 .row > .mid {
   padding: 0;
   border-left: 1px solid var(--pm-line);
@@ -219,6 +234,18 @@ svg.wires .removed {
 
 svg.wires .replaced {
   color: var(--pm-replaced);
+}
+
+svg.wires .speechRisky {
+  color: var(--pm-speech-risky);
+}
+
+svg.wires .speechUnclear {
+  color: var(--pm-speech-unclear);
+}
+
+svg.wires .nonBody {
+  color: var(--pm-non-body);
 }
 
 svg.wires circle {
@@ -314,6 +341,21 @@ mark.hl[data-kinds*='replaced'] {
   border-bottom-color: var(--pm-replaced);
 }
 
+mark.hl[data-kinds*='speechRisky'] {
+  background: rgba(207, 19, 34, 0.18);
+  border-bottom-color: var(--pm-speech-risky);
+}
+
+mark.hl[data-kinds*='speechUnclear'] {
+  background: rgba(212, 177, 6, 0.22);
+  border-bottom-color: var(--pm-speech-unclear);
+}
+
+mark.hl[data-kinds*='nonBody'] {
+  background: rgba(140, 140, 140, 0.22);
+  border-bottom-color: var(--pm-non-body);
+}
+
 /* 图片高亮里唯一的子节点是 <img>，背景与下边框会被完全盖住，
    选中只能走不参与布局的轮廓通道 */
 mark.hl.hl-image {
@@ -323,6 +365,18 @@ mark.hl.hl-image {
 
 mark.hl[data-kinds*='removed'].hl-image {
   outline-color: var(--pm-removed);
+}
+
+mark.hl[data-kinds*='speechRisky'].hl-image {
+  outline-color: var(--pm-speech-risky);
+}
+
+mark.hl[data-kinds*='speechUnclear'].hl-image {
+  outline-color: var(--pm-speech-unclear);
+}
+
+mark.hl[data-kinds*='nonBody'].hl-image {
+  outline-color: var(--pm-non-body);
 }
 
 mark.hl.is-active {
@@ -416,6 +470,13 @@ mark.hl.hl-image.is-active {
   font-weight: 500;
 }
 
+.record .reason {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: var(--pm-muted);
+  overflow-wrap: anywhere;
+}
+
 .badge {
   font-size: 11px;
   padding: 1px 6px;
@@ -437,6 +498,21 @@ mark.hl.hl-image.is-active {
 .badge.replaced {
   color: #faad14;
   border-color: var(--pm-replaced);
+}
+
+.badge.speechRisky {
+  color: var(--pm-speech-risky);
+  border-color: var(--pm-speech-risky);
+}
+
+.badge.speechUnclear {
+  color: var(--pm-speech-unclear);
+  border-color: var(--pm-speech-unclear);
+}
+
+.badge.nonBody {
+  color: var(--pm-non-body);
+  border-color: var(--pm-non-body);
 }
 
 .badge.warn {

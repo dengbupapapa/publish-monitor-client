@@ -4,6 +4,7 @@ import test from 'node:test'
 import {
   buildRecordViews,
   changeSummary,
+  classifyRecord,
   collectSpans,
   groupRanges,
   isPostBeforeReview,
@@ -98,7 +99,108 @@ test('summarizeChanges 按方向计数且保留总数', () => {
     { change_kind: 'removed' },
     { change_kind: 'replaced' },
   ])
-  assert.deepEqual(summary, { added: 2, removed: 1, replaced: 1, total: 4 })
+  assert.deepEqual(summary, {
+    added: 2,
+    removed: 1,
+    replaced: 1,
+    speechRisky: 0,
+    speechUnclear: 0,
+    total: 4,
+  })
+})
+
+test('classifyRecord 按言论优先、非正文兜底的优先级派生类别', () => {
+  assert.equal(classifyRecord({ change_kind: 'added', speech: 'risky', non_body_type: 'other' }), 'speechRisky')
+  assert.equal(classifyRecord({ change_kind: 'added', speech: 'unclear', non_body_type: 'other' }), 'speechUnclear')
+  assert.equal(classifyRecord({ change_kind: 'added', speech: 'safe', non_body_type: 'other' }), 'nonBody')
+  assert.equal(classifyRecord({ change_kind: 'added', non_body_type: 'other' }), 'nonBody')
+  assert.equal(classifyRecord({ change_kind: 'added', speech: 'safe', non_body_type: 'body' }), 'added')
+  assert.equal(classifyRecord({ change_kind: 'removed' }), 'removed')
+  assert.equal(classifyRecord({ change_kind: 'moved', speech: 'safe' }), 'moved')
+})
+
+test('summarizeChanges 排除非正文并统计言论类别', () => {
+  const summary = summarizeChanges([
+    { change_kind: 'added', non_body_type: 'other', speech: 'risky' },
+    { change_kind: 'added', non_body_type: 'other', speech: 'unclear' },
+    { change_kind: 'added', non_body_type: 'other', speech: 'safe' },
+    { change_kind: 'added', non_body_type: 'other' },
+    { change_kind: 'added' },
+  ])
+  assert.deepEqual(summary, {
+    added: 1,
+    removed: 0,
+    replaced: 0,
+    speechRisky: 1,
+    speechUnclear: 1,
+    total: 3,
+  })
+})
+
+test('changeSummary 新类别排在原方向之后', () => {
+  const result = changeSummary(
+    item({
+      records: [
+        { change_kind: 'added', non_body_type: 'other', speech: 'risky' },
+        { change_kind: 'added', non_body_type: 'other', speech: 'unclear' },
+        { change_kind: 'added' },
+        { change_kind: 'replaced' },
+      ],
+    }),
+  )
+  assert.equal(result.tone, 'counts')
+  assert.deepEqual(result.parts, [
+    { kind: 'added', count: 1 },
+    { kind: 'replaced', count: 1 },
+    { kind: 'speechRisky', count: 1 },
+    { kind: 'speechUnclear', count: 1 },
+  ])
+})
+
+test('changeSummary 全部记录均为非正文时落到一致', () => {
+  const result = changeSummary(
+    item({
+      records: [
+        { change_kind: 'added', non_body_type: 'other', speech: 'safe' },
+        { change_kind: 'added', non_body_type: 'other' },
+      ],
+    }),
+  )
+  assert.equal(result.tone, 'same')
+  assert.equal(result.text, '一致')
+  assert.deepEqual(result.parts, [])
+})
+
+test('buildRecordViews 按统一类别改标并透传言论原因', () => {
+  const views = buildRecordViews(
+    [
+      { ...record('r1', 0, 'added'), non_body_type: 'other', speech: 'risky', speech_reason: '  诱导分享  ' },
+      { ...record('r2', 1, 'added'), non_body_type: 'other', speech: 'unclear', speech_reason: '图片看不清' },
+      { ...record('r3', 2, 'added'), non_body_type: 'other', speech: 'safe', speech_reason: '无风险' },
+      { ...record('r4', 3, 'added'), non_body_type: 'other', speech_reason: '   ' },
+    ],
+    [],
+    { reference: '', input: '' },
+  )
+  assert.deepEqual(
+    views.map((view) => view.kind),
+    ['speechRisky', 'speechUnclear', 'nonBody', 'nonBody'],
+  )
+  assert.equal(views[0].speechReason, '诱导分享')
+  assert.equal(views[1].speechReason, '图片看不清')
+  assert.equal(views[2].speechReason, '无风险')
+  assert.equal(views[3].speechReason, '')
+})
+
+test('collectSpans 携带改标后的类别', () => {
+  const views = buildRecordViews(
+    [{ ...record('r1', 0, 'added'), non_body_type: 'other', speech: 'risky' }],
+    [range('r1', 'input', 0, 0, 2)],
+    { reference: '', input: '正文' },
+  )
+  assert.deepEqual(collectSpans(views, 'input'), [
+    { start: 0, end: 2, rid: 'r1', kind: 'speechRisky' },
+  ])
 })
 
 // 列表条目：默认是「匹配成功、已完成、无差异」这一种组合

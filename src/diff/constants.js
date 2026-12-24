@@ -27,8 +27,15 @@ export const SUMMARY_MAX_CHARS = 120
 export const UNIT_BY_CONTENT_TYPE = { text: '处', link: '处', image: '张' }
 export const DEFAULT_UNIT = '处'
 
-/** 变化方向 → 展示名。 */
-export const KIND_LABELS = { added: '新增', removed: '删除', replaced: '修改' }
+/** 记录类别 → 展示名；前三个为变化方向，后三个由言论/非正文判定派生。 */
+export const KIND_LABELS = {
+  added: '新增',
+  removed: '删除',
+  replaced: '修改',
+  speechRisky: '疑似不当言论',
+  speechUnclear: '不确定的言论',
+  nonBody: '非正文',
+}
 
 /** 结论状态 → 展示名。 */
 export const STATUS_LABELS = {

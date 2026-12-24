@@ -14,6 +14,32 @@ import {
   UNIT_BY_CONTENT_TYPE,
 } from './constants.js'
 
+/** 列表结果列参与计数的类别；顺序即展示顺序。 */
+export const COUNTED_KINDS = ['added', 'removed', 'replaced', 'speechRisky', 'speechUnclear']
+
+/** 非正文段的类别键：详情改标为「非正文」，列表不计入任何类别。 */
+export const NON_BODY_KIND = 'nonBody'
+
+/**
+ * 派生记录类别：列表计数与详情记录共用同一口径。
+ *
+ * 优先级固定：言论判定优先于非正文判定（后端只为 `non_body_type == other`
+ * 的记录判 `speech`），其余记录回退原始变化方向。
+ *
+ * @param {{speech?:unknown, non_body_type?:unknown, change_kind?:unknown}} row
+ * @returns {string}
+ */
+export function classifyRecord(row = {}) {
+  const speech = String(row.speech ?? '').trim().toLowerCase()
+  if (speech === 'risky') return 'speechRisky'
+  if (speech === 'unclear') return 'speechUnclear'
+
+  const nonBodyType = String(row.non_body_type ?? '').trim().toLowerCase()
+  if (nonBodyType === 'other') return NON_BODY_KIND
+
+  return String(row.change_kind || '')
+}
+
 /**
  * 把区间行按 `record_id + side` 归拢，两侧都按 `seq` 还原顺序。
  *
@@ -73,10 +99,11 @@ export function buildRecordViews(records, ranges, bodies) {
       const view = {
         id,
         ord: Number(row.ord) || 0,
-        kind: String(row.change_kind || ''),
+        kind: classifyRecord(row),
         changeType: String(row.change_type || ''),
         contentType: String(row.content_type || ''),
         unit: UNIT_BY_CONTENT_TYPE[row.content_type] || DEFAULT_UNIT,
+        speechReason: String(row.speech_reason ?? '').trim(),
       }
 
       for (const side of SIDES) {
@@ -112,18 +139,24 @@ export function collectSpans(views, side) {
 }
 
 /**
- * 列表页的差异汇总：按变化方向计数，不看区间。
+ * 列表页的差异汇总：按派生类别计数，不看区间。
  *
- * @param {Array<{change_kind:string}>} records 记录行
- * @returns {{added:number, removed:number, replaced:number, total:number}}
+ * 「非正文」记录被排除：既不计数也不计入 `total`；未知变化方向计入
+ * `total` 但不进任何已知类别，保留「退为 N 处」的回退。
+ *
+ * @param {Array<{speech?:unknown, non_body_type?:unknown, change_kind:string}>} records 记录行
+ * @returns {{added:number, removed:number, replaced:number, speechRisky:number, speechUnclear:number, total:number}}
  */
 export function summarizeChanges(records) {
-  const counts = { added: 0, removed: 0, replaced: 0 }
+  const counts = { added: 0, removed: 0, replaced: 0, speechRisky: 0, speechUnclear: 0 }
+  let total = 0
   for (const row of records || []) {
-    const kind = String(row.change_kind || '')
-    if (kind in counts) counts[kind] += 1
+    const category = classifyRecord(row)
+    if (category === NON_BODY_KIND) continue
+    total += 1
+    if (category in counts) counts[category] += 1
   }
-  return { ...counts, total: (records || []).length }
+  return { ...counts, total }
 }
 
 /** 列表「结果」列的展示分支与固定文案。 */
@@ -154,20 +187,23 @@ function resultOf(tone) {
 export function changeSummary(record = {}) {
   const counts = summarizeChanges(record.records)
   if (counts.total > 0) {
-    const parts = ['added', 'removed', 'replaced']
-      .filter((kind) => counts[kind] > 0)
-      .map((kind) => ({ kind, count: counts[kind] }))
+    const parts = COUNTED_KINDS.filter((kind) => counts[kind] > 0).map((kind) => ({
+      kind,
+      count: counts[kind],
+    }))
     const known = parts.reduce((sum, part) => sum + part.count, 0)
-    // 出现未知方向时只报总数，否则三类计数之和会小于记录条数
+    // 出现未知方向时只报总数，否则各类别计数之和会小于记录条数
     return known === counts.total
       ? { tone: 'counts', parts, text: '', hint: '' }
       : { tone: 'counts', parts: [], text: `${counts.total} 处`, hint: '' }
   }
 
+  // 原本有差异记录但全部是「非正文」时，不能读成疑似审核未完成
+  const excludedOnly = (record.records || []).length > 0
   const matched = Number(record.matched)
-  if (matched === 0 || !record.reference) return resultOf('suspectedUnreviewed')
+  if (!excludedOnly && (matched === 0 || !record.reference)) return resultOf('suspectedUnreviewed')
   if (matched === 2) return resultOf('notCompared')
-  if (matched !== 1) return resultOf('suspectedUnreviewed')
+  if (matched !== 1 && !excludedOnly) return resultOf('suspectedUnreviewed')
 
   const status = String(record.status || '').toLowerCase()
   if (status === 'pending') return resultOf('pending')

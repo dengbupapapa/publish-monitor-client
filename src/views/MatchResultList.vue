@@ -355,7 +355,7 @@ const columns = [
   { title: '发布时间', key: 'source_post_time', width: 170 },
   { title: '审核完成稿件名', key: 'reference', ellipsis: true },
   { title: '审核完成时间', key: 'source_complete_time', width: 170 },
-  { title: '结果', key: 'result', width: 180 },
+  { title: '结果', key: 'result', width: 240 },
   { title: '状态', key: 'status', width: 96 },
   { title: '创建时间', key: 'created_at', width: 170 },
   { title: '详情', key: 'actions', width: 88 },
@@ -486,7 +486,7 @@ function openDetail(record) {
       :data-source="errorMessage ? [] : rows"
       :loading="loading"
       :pagination="pagination"
-      :scroll="{ x: 1360 }"
+      :scroll="{ x: 1420 }"
       :row-key="(record) => record.id"
       size="middle"
       @change="onTableChange"
@@ -640,7 +640,8 @@ function openDetail(record) {
 
 .summary {
   display: inline-flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -655,6 +656,14 @@ function openDetail(record) {
 
 .summary-replaced {
   color: #faad14;
+}
+
+.summary-speechRisky {
+  color: #cf1322;
+}
+
+.summary-speechUnclear {
+  color: #d4b106;
 }
 
 .summary-same {

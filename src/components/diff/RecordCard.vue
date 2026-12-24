@@ -20,6 +20,12 @@ const kindLabel = computed(() => KIND_LABELS[props.record.kind] || props.record.
 
 const contentLabel = computed(() => CONTENT_LABELS[props.record.contentType] || '内容')
 
+// 只有言论判定为 risky / unclear 的记录才展示判定原因
+const speechReason = computed(() => {
+  if (props.record.kind !== 'speechRisky' && props.record.kind !== 'speechUnclear') return ''
+  return props.record.speechReason || ''
+})
+
 const anchorText = computed(() => {
   if (!props.rowCount) return ''
   return `第 ${Math.min(props.shownIndex + 1, props.rowCount)}/${props.rowCount} 行`
@@ -47,6 +53,7 @@ function sideLine(side) {
       <span v-if="rowCount" class="anchor">{{ anchorText }}</span>
       <span v-else class="badge warn">无可定位</span>
     </div>
+    <p v-if="speechReason" class="reason">{{ speechReason }}</p>
     <div class="sides">
       <div v-for="side in ['reference', 'input']" :key="side">
         <b>{{ SIDE_LABELS[side] }}</b>

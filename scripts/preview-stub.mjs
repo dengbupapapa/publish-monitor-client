@@ -32,6 +32,17 @@ const read = (file) => JSON.parse(fs.readFileSync(new URL(`../src/diff/fixtures/
 
 const pages = new Map(FIXTURES.map(({ id, file }) => [id, read(file)]))
 
+// 设 STUB_SPEECH=1 时给前三条记录注入言论/非正文样本，用于验收新类别展示；缺省不改样本
+const SPEECH_SAMPLES = [
+  { non_body_type: 'other', speech: 'risky', speech_reason: '含诱导分享话术' },
+  { non_body_type: 'other', speech: 'unclear', speech_reason: '图片无法看清' },
+  { non_body_type: 'other', speech: 'safe', speech_reason: '' },
+]
+const decorate = (record, index) =>
+  process.env.STUB_SPEECH === '1' && SPEECH_SAMPLES[index]
+    ? { ...record, ...SPEECH_SAMPLES[index] }
+    : record
+
 const TOTAL_ROWS = Math.max(FIXTURES.length, Number(process.env.STUB_TOTAL_ROWS) || FIXTURES.length)
 
 // 列表行按真实接口的条目形状拼：记录只带变化方向，够 `changeSummary` 出计数。
@@ -65,7 +76,7 @@ const rows = Array.from({ length: TOTAL_ROWS }, (_, index) => {
       title: page.article.input_title,
       source_post_time: mode === 1 ? '2026-11-23T12:00:00' : '2026-11-23T09:00:00',
     },
-    records: mode === 2 ? [] : page.records.map((record) => ({ change_kind: record.change_kind })),
+    records: mode === 2 ? [] : page.records.map((record, recordIndex) => ({ ...decorate(record, recordIndex), change_kind: record.change_kind })),
   }
 })
 
@@ -83,7 +94,7 @@ const server = http.createServer((request, response) => {
       response.end(JSON.stringify({ code: 404, msg: 'not found', data: null }))
       return
     }
-    response.end(envelope(page))
+    response.end(envelope({ ...page, records: page.records.map(decorate) }))
     return
   }
 
