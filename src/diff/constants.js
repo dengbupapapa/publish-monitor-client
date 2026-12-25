@@ -45,12 +45,12 @@ export const STATUS_LABELS = {
   failed: '失败',
 }
 
-/** 结论状态 → antd 标签色。 */
+/** 结论状态 → Element Plus 标签类型。 */
 export const STATUS_COLORS = {
-  pending: 'default',
-  processing: 'processing',
+  pending: 'info',
+  processing: 'primary',
   completed: 'success',
-  failed: 'error',
+  failed: 'danger',
 }
 
 /** 匹配态 → 展示名（0 不匹配、1 匹配、2 未知）。 */

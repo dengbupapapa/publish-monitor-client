@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { message } from 'ant-design-vue'
+import { ElMessage } from 'element-plus'
 
 import { isAbort } from '@/api/http'
 import {
@@ -160,10 +160,10 @@ async function refresh() {
 
 const columns = [
   { title: '编号', key: 'ordinal', width: 72 },
-  { title: '名称', key: 'name', ellipsis: true },
-  { title: '任务类型', key: 'job_type', width: 150, ellipsis: true },
-  { title: '账号', key: 'biz_scope', width: 140, ellipsis: true },
-  { title: '任务规则', key: 'cron', width: 220, ellipsis: true },
+  { title: '名称', key: 'name', minWidth: 220 },
+  { title: '任务类型', key: 'job_type', width: 150 },
+  { title: '账号', key: 'biz_scope', width: 140 },
+  { title: '任务规则', key: 'cron', width: 220 },
   { title: '启用', key: 'enabled', width: 88 },
   { title: '上次触发', key: 'last_fired_at', width: 180 },
   { title: '操作', key: 'actions', width: 130, fixed: 'right' },
@@ -187,17 +187,12 @@ const rows = computed(() =>
       }),
 )
 
-const pagination = computed(() => ({
-  current: state.value.page,
-  pageSize: state.value.size,
-  total: pageData.value.total,
-  showSizeChanger: true,
-  pageSizeOptions: SIZE_OPTIONS.map(String),
-  showTotal: (total) => `共 ${total} 条`,
-}))
+function onPageChange(page) {
+  updateQuery({ page })
+}
 
-function onTableChange(paginationState) {
-  updateQuery({ page: paginationState.current, size: paginationState.pageSize })
+function onPageSizeChange(size) {
+  updateQuery({ page: 1, size })
 }
 
 function formatTime(value) {
@@ -282,7 +277,7 @@ async function onSubmit(payload) {
       await createScheduledTask(payload)
     }
     editorOpen.value = false
-    message.success(isEdit ? '保存成功' : '创建成功')
+    ElMessage.success(isEdit ? '保存成功' : '创建成功')
     await load()
   } catch (error) {
     // 服务端校验失败必须保留表单让用户改，并按业务码归位到对应字段
@@ -306,128 +301,153 @@ const emptyDescription = computed(() => {
       <div class="filters">
         <div class="filter-field">
           <span class="filter-label">任务类型</span>
-          <a-select
-            :value="state.jobType"
-            :options="jobTypeFilterOptions"
+          <el-select
+            :model-value="state.jobType"
             class="type-filter"
             aria-label="按任务类型筛选"
+            :empty-values="[null, undefined]"
             @change="onFilterChange"
-          />
+          >
+            <el-option
+              v-for="option in jobTypeFilterOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
         </div>
       </div>
       <div class="actions">
-        <a-button :loading="loading" @click="refresh">刷新</a-button>
-        <a-button type="primary" @click="openCreate">新建任务</a-button>
+        <el-button :loading="loading" @click="refresh">刷新</el-button>
+        <el-button type="primary" @click="openCreate">新建任务</el-button>
       </div>
     </header>
 
-    <a-alert
+    <el-alert
       v-if="errorMessage"
       class="load-error"
       type="error"
+      :closable="false"
       show-icon
-      :message="`加载失败：${errorMessage}`"
-      description="请确认后端服务已启动，然后重试。"
+      :title="`加载失败：${errorMessage}`"
     >
-      <template #action>
-        <a-button size="small" @click="load">重试</a-button>
-      </template>
-    </a-alert>
+      <div class="load-error-body">
+        <span>请确认后端服务已启动，然后重试。</span>
+        <el-button size="small" @click="load">重试</el-button>
+      </div>
+    </el-alert>
 
-    <a-alert
+    <el-alert
       v-else-if="actionError"
       class="load-error"
       type="warning"
       show-icon
-      :message="actionError"
+      :title="actionError"
       closable
       @close="actionError = ''"
     />
 
-    <a-table
-      :columns="columns"
-      :data-source="rows"
-      :loading="loading"
-      :pagination="pagination"
-      :scroll="{ x: 1200 }"
-      :row-key="(record) => record.id"
-      size="middle"
-      @change="onTableChange"
-    >
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'ordinal'">
-          <span class="mono" :title="`任务 #${record.id}`">{{ record.ordinal }}</span>
-        </template>
+    <el-table :data="rows" row-key="id" v-loading="loading" class="task-table">
+      <el-table-column
+        v-for="column in columns"
+        :key="column.key"
+        :label="column.title"
+        :width="column.width"
+        :min-width="column.minWidth"
+        :fixed="column.fixed"
+      >
+        <template #default="{ row: record }">
+          <template v-if="column.key === 'ordinal'">
+            <span class="mono" :title="`任务 #${record.id}`">{{ record.ordinal }}</span>
+          </template>
 
-        <template v-else-if="column.key === 'name'">
-          <span :title="record.name">{{ record.name }}</span>
-        </template>
+          <template v-else-if="column.key === 'name'">
+            <span class="cell-ellipsis" :title="record.name">{{ record.name }}</span>
+          </template>
 
-        <template v-else-if="column.key === 'job_type'">
-          <span :title="record.job_type">{{ jobTypeLabel(record.job_type) }}</span>
-        </template>
+          <template v-else-if="column.key === 'job_type'">
+            <span class="cell-ellipsis" :title="record.job_type">{{ jobTypeLabel(record.job_type) }}</span>
+          </template>
 
-        <template v-else-if="column.key === 'biz_scope'">
-          <span v-if="record.biz_scope" :title="record.biz_scope">{{ record.biz_scope }}</span>
-          <span v-else class="placeholder">—</span>
-        </template>
+          <template v-else-if="column.key === 'biz_scope'">
+            <span v-if="record.biz_scope" class="cell-ellipsis" :title="record.biz_scope">
+              {{ record.biz_scope }}
+            </span>
+            <span v-else class="placeholder">—</span>
+          </template>
 
-        <template v-else-if="column.key === 'cron'">
-          <span v-if="record.cronDescription" :title="record.cronTitle">{{ record.cronDescription }}</span>
-          <span v-else class="placeholder">—</span>
-        </template>
+          <template v-else-if="column.key === 'cron'">
+            <span v-if="record.cronDescription" class="cell-ellipsis" :title="record.cronTitle">
+              {{ record.cronDescription }}
+            </span>
+            <span v-else class="placeholder">—</span>
+          </template>
 
-        <template v-else-if="column.key === 'enabled'">
-          <a-switch
-            :checked="record.enabled"
-            :loading="togglingIds.has(record.id)"
-            :disabled="togglingIds.has(record.id)"
-            :aria-label="record.enabled ? `停用 ${record.name}` : `启用 ${record.name}`"
-            @change="(checked) => onEnabledChange(record, checked)"
-          />
-        </template>
+          <template v-else-if="column.key === 'enabled'">
+            <el-switch
+              :model-value="record.enabled"
+              :loading="togglingIds.has(record.id)"
+              :disabled="togglingIds.has(record.id)"
+              :aria-label="record.enabled ? `停用 ${record.name}` : `启用 ${record.name}`"
+              @change="(checked) => onEnabledChange(record, checked)"
+            />
+          </template>
 
-        <template v-else-if="column.key === 'last_fired_at'">
-          <span v-if="record.last_fired_at" class="time">{{ formatTime(record.last_fired_at) }}</span>
-          <span v-else class="placeholder">未触发过</span>
-        </template>
+          <template v-else-if="column.key === 'last_fired_at'">
+            <span v-if="record.last_fired_at" class="time">{{ formatTime(record.last_fired_at) }}</span>
+            <span v-else class="placeholder">未触发过</span>
+          </template>
 
-        <template v-else-if="column.key === 'actions'">
-          <a-button type="link" size="small" @click="openEdit(record)">编辑</a-button>
-          <a-popconfirm
-            :title="`确认删除「${record.name}」？删除后不可恢复`"
-            ok-text="删除"
-            cancel-text="取消"
-            :ok-button-props="{ danger: true }"
-            @confirm="onDelete(record)"
-          >
-            <a-button
-              type="link"
-              danger
-              size="small"
-              :loading="deletingIds.has(record.id)"
-              :disabled="deletingIds.has(record.id)"
+          <template v-else-if="column.key === 'actions'">
+            <el-button link type="primary" size="small" @click="openEdit(record)">编辑</el-button>
+            <el-popconfirm
+              :title="`确认删除「${record.name}」？删除后不可恢复`"
+              confirm-button-text="删除"
+              cancel-button-text="取消"
+              confirm-button-type="danger"
+              @confirm="onDelete(record)"
             >
-              删除
-            </a-button>
-          </a-popconfirm>
+              <template #reference>
+                <el-button
+                  link
+                  type="danger"
+                  size="small"
+                  :loading="deletingIds.has(record.id)"
+                  :disabled="deletingIds.has(record.id)"
+                >
+                  删除
+                </el-button>
+              </template>
+            </el-popconfirm>
+          </template>
         </template>
-      </template>
+      </el-table-column>
 
-      <template #emptyText>
-        <a-empty :description="emptyDescription" />
+      <template #empty>
+        <el-empty :description="emptyDescription" />
       </template>
-    </a-table>
+    </el-table>
 
-    <a-modal
-      v-model:open="editorOpen"
+    <div class="table-pagination">
+      <el-pagination
+        layout="total, sizes, prev, pager, next"
+        :total="pageData.total"
+        :page-sizes="SIZE_OPTIONS"
+        :current-page="state.page"
+        :page-size="state.size"
+        @current-change="onPageChange"
+        @size-change="onPageSizeChange"
+      />
+    </div>
+
+    <el-dialog
+      v-model="editorOpen"
       :title="editorMode === 'edit' ? '编辑定时任务' : '新建定时任务'"
-      :confirm-loading="submitting"
-      :mask-closable="!submitting"
-      :destroy-on-close="true"
-      :ok-text="editorMode === 'edit' ? '保存' : '创建'"
-      cancel-text="取消"
-      @ok="onModalOk"
+      width="520px"
+      :close-on-click-modal="!submitting"
+      :close-on-press-escape="!submitting"
+      :show-close="!submitting"
+      destroy-on-close
     >
       <ScheduledTaskForm
         ref="formRef"
@@ -437,7 +457,13 @@ const emptyDescription = computed(() => {
         :submitting="submitting"
         @submit="onSubmit"
       />
-    </a-modal>
+      <template #footer>
+        <el-button :disabled="submitting" @click="editorOpen = false">取消</el-button>
+        <el-button type="primary" :loading="submitting" @click="onModalOk">
+          {{ editorMode === 'edit' ? '保存' : '创建' }}
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -488,6 +514,12 @@ const emptyDescription = computed(() => {
   margin-bottom: 16px;
 }
 
+.load-error-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .mono {
   font-family: ui-monospace, Consolas, 'Courier New', monospace;
 }
@@ -495,5 +527,18 @@ const emptyDescription = computed(() => {
 .placeholder,
 .time {
   color: var(--pm-muted);
+}
+
+.cell-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 </style>

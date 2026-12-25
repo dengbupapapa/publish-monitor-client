@@ -1,0 +1,61 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - navigation "页面导航" [ref=f3e3]:
+      - link "结论列表" [ref=f3e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f3e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f3e6]:
+      - banner [ref=f3e7]:
+        - generic [ref=f3e8]:
+          - generic [ref=f3e9]:
+            - generic [ref=f3e10]: 任务类型
+            - generic [ref=f3e12] [cursor=pointer]:
+              - generic:
+                - combobox "任务类型" [ref=f3e14]
+                - generic [ref=f3e15]: 全部
+          - generic [ref=f3e20]:
+            - generic [ref=f3e21]: 公众号名
+            - generic [ref=f3e23] [cursor=pointer]:
+              - generic:
+                - combobox "公众号名" [ref=f3e25]
+                - generic [ref=f3e26]: 全部
+          - generic [ref=f3e31]:
+            - generic [ref=f3e32]: 搜索
+            - textbox "搜索" [ref=f3e35]:
+              - /placeholder: 按稿件名检索
+          - generic "未匹配到内部稿，或匹配成功且存在差异；两侧完全一致与未完成比对不在其中" [ref=f3e37] [cursor=pointer]:
+            - generic [ref=f3e38]:
+              - checkbox "仅看疑似审核未完成或有差异"
+            - generic [ref=f3e40]: 仅看疑似审核未完成或有差异
+      - generic [ref=f3e42]:
+        - table [ref=f3e44]:
+          - rowgroup [ref=f3e56]:
+            - row [ref=f3e57]:
+              - columnheader "编号" [ref=f3e58]
+              - columnheader "公众号名" [ref=f3e60]
+              - columnheader "发布稿件名" [ref=f3e62]
+              - columnheader "发布时间" [ref=f3e64]
+              - columnheader "审核完成稿件名" [ref=f3e66]
+              - columnheader "审核完成时间" [ref=f3e68]
+              - columnheader "结果" [ref=f3e70]
+              - columnheader "状态" [ref=f3e72]
+              - columnheader "创建时间" [ref=f3e74]
+              - columnheader "操作" [ref=f3e76]
+        - generic [ref=f3e81]:
+          - table:
+            - rowgroup
+          - paragraph [ref=f3e103]: 正在加载…
+      - generic [ref=f3e109]:
+        - generic [ref=f3e110]: 共 0 条
+        - generic [ref=f3e113] [cursor=pointer]:
+          - generic:
+            - combobox [ref=f3e115]
+            - generic [ref=f3e116]: 10条/页
+        - button "上一页" [disabled] [ref=f3e121]
+        - list [ref=f3e122]:
+          - listitem "第 1 页" [ref=f3e123]: "1"
+        - button "下一页" [disabled] [ref=f3e124]
+  - generic [ref=f3e125]:
+    - generic "Toggle devtools panel" [ref=f3e126] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f3e132] [cursor=pointer]

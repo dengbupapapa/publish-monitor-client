@@ -93,61 +93,52 @@ defineExpose({ submit, applyServerError })
 </script>
 
 <template>
-  <a-form layout="vertical" @submit.prevent>
+  <el-form :model="form" label-position="top" @submit.prevent>
     <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
 
-    <a-form-item
-      label="名称"
-      required
-      :validate-status="errors.name ? 'error' : ''"
-      :help="errors.name"
-    >
-      <a-input
-        v-model:value="form.name"
+    <el-form-item label="名称" required :error="errors.name || ''">
+      <el-input
+        v-model="form.name"
         :maxlength="255"
         :disabled="submitting"
         placeholder="任务名称，全局唯一"
         @blur="form.name = normalizeName(form.name)"
       />
-    </a-form-item>
+    </el-form-item>
 
-    <a-form-item
+    <el-form-item
       label="任务类型"
       required
-      :validate-status="errors.job_type ? 'error' : ''"
-      :help="errors.job_type || (noJobTypes ? '任务类型加载失败，请刷新重试' : '')"
+      :error="errors.job_type || (noJobTypes ? '任务类型加载失败，请刷新重试' : '')"
     >
-      <a-select
-        v-model:value="form.job_type"
-        :options="jobTypeOptions"
+      <el-select
+        v-model="form.job_type"
+        class="job-type-select"
         :disabled="submitting || noJobTypes"
         placeholder="请选择任务类型"
-      />
-    </a-form-item>
+      >
+        <el-option
+          v-for="option in jobTypeOptions"
+          :key="option.value"
+          :label="option.label"
+          :value="option.value"
+        />
+      </el-select>
+    </el-form-item>
 
-    <a-form-item
-      label="公众号"
-      required
-      :validate-status="errors.biz_scope ? 'error' : ''"
-      :help="errors.biz_scope"
-    >
-      <a-input
-        v-model:value="form.biz_scope"
+    <el-form-item label="公众号" required :error="errors.biz_scope || ''">
+      <el-input
+        v-model="form.biz_scope"
         :maxlength="128"
         :disabled="submitting"
         placeholder="请输入公众号"
       />
-    </a-form-item>
+    </el-form-item>
 
-    <a-form-item
-      label="任务规则"
-      required
-      :validate-status="errors.cron ? 'error' : ''"
-      :help="errors.cron"
-    >
+    <el-form-item label="任务规则" required :error="errors.cron || ''">
       <CronInput v-model="form.cron" :disabled="submitting" />
-    </a-form-item>
-  </a-form>
+    </el-form-item>
+  </el-form>
 </template>
 
 <style scoped>
@@ -155,5 +146,9 @@ defineExpose({ submit, applyServerError })
   margin: 0 0 12px;
   color: #ff4d4f;
   font-size: 12px;
+}
+
+.job-type-select {
+  width: 100%;
 }
 </style>

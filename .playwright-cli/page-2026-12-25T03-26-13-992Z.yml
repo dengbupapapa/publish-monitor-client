@@ -1,0 +1,164 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - navigation "页面导航" [ref=f6e3]:
+      - link "结论列表" [ref=f6e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f6e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f6e318]:
+      - banner [ref=f6e319]:
+        - button "← 返回列表" [ref=f6e320] [cursor=pointer]
+        - generic "城市更新研究院" [ref=f6e322]: 公众号：城市更新研究院
+        - generic [ref=f6e323]: 坐标版本 v2
+      - generic [ref=f6e326]:
+        - generic [ref=f6e328]:
+          - generic [ref=f6e329]:
+            - generic [ref=f6e330]:
+              - generic [ref=f6e331]: 内部稿件
+              - generic [ref=f6e332]: 2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈
+              - generic [ref=f6e333]: 3514 字符 · 2 处差异
+            - generic [ref=f6e335]:
+              - generic [ref=f6e336]: 发布稿件
+              - generic [ref=f6e337]: 硬盘平白少2.43GB，Windows又偷偷往系统里塞应用了
+              - generic [ref=f6e338]: 2787 字符 · 4 处差异
+          - generic [ref=f6e339]:
+            - generic [ref=f6e340]:
+              - paragraph [ref=f6e343]:
+                - text: 最近，有 Windows 用户发
+                - mark [ref=f6e344] [cursor=pointer]: d
+                - text: 帖称，在检查电脑的“应用和功能”列表时，发现电脑里多出了一款名为《Disney Magic Kingdoms》（
+                - mark [ref=f6e345] [cursor=pointer]: 迪士尼梦幻王国
+                - text: ）的游戏，占用硬盘空间高达 2.43GB，安装日期显示为 2026 年 10 月 8 日。
+              - generic [ref=f6e347]:
+                - generic: 修改
+                - paragraph [ref=f6e349]:
+                  - text: 最近，有 Windows 用户发帖称，在检查电脑的“应用和功能”列表时，发现电脑里多出了一款名为《Disney Magic Kingdoms》（
+                  - mark [ref=f6e350] [cursor=pointer]: 是的
+                  - text: ）的游戏，占用硬盘空间高达 2.43GB，安装日期显示为 2026 年 10 月 8 日。
+            - generic [ref=f6e351]:
+              - paragraph [ref=f6e354]:
+                - img "IMG_256" [ref=f6e355]
+              - paragraph [ref=f6e359]
+            - generic [ref=f6e360]:
+              - paragraph [ref=f6e363]: 这位用户表示自己既没有主动下载，也没有明确同意安装，并且自己下班后才使用电脑，不存在家里其他人用了电脑的情况。
+              - paragraph [ref=f6e367]: 这位用户表示自己既没有主动下载，也没有明确同意安装，并且自己下班后才使用电脑，不存在家里其他人用了电脑的情况。
+            - generic [ref=f6e368]:
+              - paragraph [ref=f6e371]: 这件事迅速引发了大量 Windows 用户的共鸣，因为类似的遭遇并不是第一次发生。
+              - generic [ref=f6e373]:
+                - generic: 新增
+                - paragraph [ref=f6e375]:
+                  - text: 这件事迅速引发了大量 Windows 用户的共鸣，因为类似的遭遇并不是第一次发生
+                  - mark [ref=f6e376] [cursor=pointer]: ，微软操作系统长期存在的“推广应用”机制又一次被推到用户面前
+                  - text: 。
+            - generic [ref=f6e377]:
+              - paragraph [ref=f6e380]: 其实，Windows 系统里“凭空多出应用”的问题由来已久。早在 Windows 10 刚推出时，微软就与游戏开发商 King 合作，将《Candy Crush Saga》（糖果传奇）纳入了系统推广范围。当时官方承认，用户升级或安装 Windows 10 后，这款游戏会在一段时间内被自动安装到系统中，地位类似经典的《扫雷》和《纸牌》。
+              - generic [ref=f6e382]:
+                - generic: 新增
+                - paragraph [ref=f6e384]:
+                  - text: 其实，Windows 系统里“凭空多出应用”的问题由来已久。早在 Windows 10 刚推出时，微软就与游戏开发商 King 合作，将《Candy Crush Saga》（糖果传奇）纳入了系统推广范围。当时官方承认，用户升级或安装 Windows 10 后，这款游戏会在一段时间内被自动安装到系统中，地位类似经典的《扫雷
+                  - mark [ref=f6e385] [cursor=pointer]: dsfdsdsdsds
+                  - text: 》和《纸牌》。
+            - generic [ref=f6e386]:
+              - paragraph [ref=f6e389]:
+                - img "IMG_257" [ref=f6e390]
+              - paragraph [ref=f6e394]
+            - generic [ref=f6e395]:
+              - paragraph [ref=f6e398]: 由于用户抱怨声不断，微软在 2019 年的 Windows 10 May 2019 更新中宣布，不再将《Candy Crush Saga》直接放进开始菜单，也不会在系统升级后重新出现。但这并不意味着 Windows 放弃了推广应用机制，只是让整个分发流程变得更加隐蔽。
+              - paragraph [ref=f6e402]: 由于用户抱怨声不断，微软在 2019 年的 Windows 10 May 2019 更新中宣布，不再将《Candy Crush Saga》直接放进开始菜单，也不会在系统升级后重新出现。但这并不意味着 Windows 放弃了推广应用机制，只是让整个分发流程变得更加隐蔽。
+            - generic [ref=f6e403]:
+              - generic [ref=f6e404]: 内部稿件无对应内容
+              - generic [ref=f6e407]:
+                - generic: 新增
+                - paragraph [ref=f6e409]:
+                  - mark [ref=f6e410] [cursor=pointer]: zxxxxxxxxxxxxxxxxxxxxxxx
+            - generic [ref=f6e411]:
+              - paragraph [ref=f6e414]: 这次事件中被提及的《Disney Magic Kingdoms》，同样不是第一次出现在用户的电脑上。有不少用户反映，曾经在升级系统后也发现过这款游戏，并且卸载之后过一段时间又会自动安装回来。
+              - paragraph [ref=f6e418]: 这次事件中被提及的《Disney Magic Kingdoms》，同样不是第一次出现在用户的电脑上。有不少用户反映，曾经在升级系统后也发现过这款游戏，并且卸载之后过一段时间又会自动安装回来。
+            - generic [ref=f6e419]:
+              - paragraph [ref=f6e422]: 据悉，这和 Windows 的 Content Delivery Manager（简称 CDM，内容交付管理器）机制关系很大。
+              - paragraph [ref=f6e426]: 据悉，这和 Windows 的 Content Delivery Manager（简称 CDM，内容交付管理器）机制关系很大。
+            - generic [ref=f6e427]:
+              - paragraph [ref=f6e430]: “内容交付管理器”可以理解为系统层面的推荐内容分发机制，它负责把“订阅内容”（比如锁屏技巧、应用推广、桌面图标提示、开始菜单推荐等）推送到用户本地。它完全在系统后台运行，没有普通软件常见的下载弹窗、安装确认界面，过去很多用户遇到的“莫名其妙多出一个应用”，背后几乎都有这个机制的参与。
+              - paragraph [ref=f6e434]: “内容交付管理器”可以理解为系统层面的推荐内容分发机制，它负责把“订阅内容”（比如锁屏技巧、应用推广、桌面图标提示、开始菜单推荐等）推送到用户本地。它完全在系统后台运行，没有普通软件常见的下载弹窗、安装确认界面，过去很多用户遇到的“莫名其妙多出一个应用”，背后几乎都有这个机制的参与。
+            - generic [ref=f6e435]:
+              - paragraph [ref=f6e438]: 而之所以这些推广应用能够“卸载后又回来”，主要有几类原因。首先是系统推荐策略层面，某些应用被标记为高优先级推荐内容后，会在系统更新、账户同步或云端策略刷新时，自动重新下发到本地设备；其次是开始菜单的推荐入口存在误触发可能，部分应用最初只会以推荐图标的形式出现在开始菜单中，用户误点后就会在后台静默完成安装；第三是 Microsoft Store 的后台行为，如果开启了自动安装推荐应用或自动更新，也可能增加推广应用自动落地的概率。此外，系统升级、设备重置、登录微软账户等操作，都可能成为推荐应用重新出现的触发条件。
+              - paragraph [ref=f6e442]: 而之所以这些推广应用能够“卸载后又回来”，主要有几类原因。首先是系统推荐策略层面，某些应用被标记为高优先级推荐内容后，会在系统更新、账户同步或云端策略刷新时，自动重新下发到本地设备；其次是开始菜单的推荐入口存在误触发可能，部分应用最初只会以推荐图标的形式出现在开始菜单中，用户误点后就会在后台静默完成安装；第三是 Microsoft Store 的后台行为，如果开启了自动安装推荐应用或自动更新，也可能增加推广应用自动落地的概率。此外，系统升级、设备重置、登录微软账户等操作，都可能成为推荐应用重新出现的触发条件。
+            - generic [ref=f6e443]:
+              - paragraph [ref=f6e446]: 从性质上看，这类推广应用与恶意软件有明显区别。它们通常是正规应用，不会窃取数据或破坏系统，但确实带来了一些问题，如占用硬盘空间、在没有用户明确授权的情况下进入设备、卸载后还可能反复出现等。
+              - paragraph [ref=f6e450]: 从性质上看，这类推广应用与恶意软件有明显区别。它们通常是正规应用，不会窃取数据或破坏系统，但确实带来了一些问题，如占用硬盘空间、在没有用户明确授权的情况下进入设备、卸载后还可能反复出现等。
+            - generic [ref=f6e451]:
+              - paragraph [ref=f6e454]: 还有一类处于正规应用程序和恶意软件之间的“灰色区域”，微软称之为“可能不需要的应用”，也就是 PUA，它们可能弹广告、拖慢系统，甚至诱导安装其他软件。
+              - paragraph [ref=f6e458]: 还有一类处于正规应用程序和恶意软件之间的“灰色区域”，微软称之为“可能不需要的应用”，也就是 PUA，它们可能弹广告、拖慢系统，甚至诱导安装其他软件。
+            - generic [ref=f6e459]:
+              - paragraph [ref=f6e462]:
+                - img "IMG_258" [ref=f6e463]
+              - paragraph [ref=f6e467]
+            - generic [ref=f6e468]:
+              - paragraph [ref=f6e471]: 从左到右分别为：干净的应用程序、潜在不需要的应用程序、恶意软件
+              - paragraph [ref=f6e475]: 从左到右分别为：干净的应用程序、潜在不需要的应用程序、恶意软件
+            - generic [ref=f6e476]:
+              - paragraph [ref=f6e479]:
+                - img "IMG_259" [ref=f6e480]
+              - paragraph [ref=f6e484]
+            - generic [ref=f6e485]:
+              - paragraph [ref=f6e488]: 而这次事件更接近系统层面的推广应用，虽然危害性较低，但对用户体验的冒犯感并不小。
+              - paragraph [ref=f6e492]: 而这次事件更接近系统层面的推广应用，虽然危害性较低，但对用户体验的冒犯感并不小。
+            - generic [ref=f6e493]:
+              - paragraph [ref=f6e496]: 这件事也反映出 Windows 长期以来在系统定位上的矛盾。一方面，Windows 是用户用来工作和娱乐的生产力工具；另一方面，微软又希望把它打造成一个高黏性的应用分发和内容推广的渠道。
+              - paragraph [ref=f6e500]: 这件事也反映出 Windows 长期以来在系统定位上的矛盾。一方面，Windows 是用户用来工作和娱乐的生产力工具；另一方面，微软又希望把它打造成一个高黏性的应用分发和内容推广的渠道。
+            - generic [ref=f6e501]:
+              - paragraph [ref=f6e504]:
+                - text: 从 Windows 8 的开始屏幕磁贴推广，到 Windows 10 的 《Candy Crush Saga》预装，再到 Windows 11 中无处不在的 Copilot 入口和各种云端内容推荐，十几年里推广的形式换了一轮又一轮，但套路始终没有变过：**操作系统本身早就成了微软最重要的自有推广渠道。**与苹果相比，macOS 虽然也有预装应用，但不会在用户卸载后自动装回；与安卓厂商相比，手机预装虽然更普遍，但用户至少知道那是厂商行为。而 Windows 最令人无奈的地方在于，
+                - strong [ref=f6e505]: 一个本该完全属于用户自己的生产力系统，却总想同时扮演应用商店和广告平台的角色。
+              - paragraph [ref=f6e509]: 从 Windows 8 的开始屏幕磁贴推广，到 Windows 10 的 《Candy Crush Saga》预装，再到 Windows 11 中无处不在的 Copilot 入口和各种云端内容推荐，十几年里推广的形式换了一轮又一轮，但套路始终没有变过：操作系统本身早就成了微软最重要的自有推广渠道。与苹果相比，macOS 虽然也有预装应用，但不会在用户卸载后自动装回；与安卓厂商相比，手机预装虽然更普遍，但用户至少知道那是厂商行为。而 Windows 最令人无奈的地方在于，一个本该完全属于用户自己的生产力系统，却总想同时扮演应用商店和广告平台的角色。
+            - generic [ref=f6e510]:
+              - paragraph [ref=f6e513]: 对用户而言，面对这类推广应用，最实际的做法仍然是及时检查已安装应用列表，发现陌生应用直接卸载，同时在系统设置中关闭各类推荐内容、提示建议和自动安装选项，收紧 Microsoft Store 的后台权限。不过，由于微软的推广策略可能随系统更新调整，用户每隔一段时间，依然需要重新核对一遍这些设置。
+              - paragraph [ref=f6e517]: 对用户而言，面对这类推广应用，最实际的做法仍然是及时检查已安装应用列表，发现陌生应用直接卸载，同时在系统设置中关闭各类推荐内容、提示建议和自动安装选项，收紧 Microsoft Store 的后台权限。不过，由于微软的推广策略可能随系统更新调整，用户每隔一段时间，依然需要重新核对一遍这些设置。
+            - generic [ref=f6e518]:
+              - paragraph [ref=f6e521]: 说到底，大多数用户并不排斥系统提供合理的应用推荐，大家在意的是自己能否拥有最基本的选择权——装不装、什么时候装、能不能彻底关掉，这些本该由用户自己说了算。硬盘空间可以清理，但被系统擅自冒犯的使用体验，才是这次事件真正引发共鸣的原因。
+              - paragraph [ref=f6e525]: 说到底，大多数用户并不排斥系统提供合理的应用推荐，大家在意的是自己能否拥有最基本的选择权——装不装、什么时候装、能不能彻底关掉，这些本该由用户自己说了算。硬盘空间可以清理，但被系统擅自冒犯的使用体验，才是这次事件真正引发共鸣的原因。
+            - generic [ref=f6e526]:
+              - paragraph [ref=f6e529]: 用了这么多年Windows，你遇到过自动装软件的情况吗？
+              - paragraph [ref=f6e533]: 用了这么多年Windows，你遇到过自动装软件的情况吗？
+            - img:
+              - generic [ref=f6e534] [cursor=pointer]
+        - complementary [ref=f6e535]:
+          - generic [ref=f6e536]:
+            - generic [ref=f6e537]: 差异记录
+            - generic [ref=f6e538]: 共 4 条
+          - generic [ref=f6e539]:
+            - button "修改 文本 第 1/1 行 内部稿件 2 处 · d 迪士尼梦幻王国 发布稿件 1 处 · 是的" [ref=f6e540] [cursor=pointer]:
+              - generic [ref=f6e541]:
+                - generic [ref=f6e542]: 修改
+                - generic [ref=f6e543]: 文本
+                - generic [ref=f6e544]: 第 1/1 行
+              - generic [ref=f6e545]:
+                - generic [ref=f6e546]: 内部稿件 2 处 · d 迪士尼梦幻王国
+                - generic [ref=f6e547]: 发布稿件 1 处 · 是的
+            - button "新增 文本 第 1/1 行 内部稿件 空侧 发布稿件 1 处 · ，微软操作系统长期存在的“推广应用”机制又一次被推到用户面前" [ref=f6e548] [cursor=pointer]:
+              - generic [ref=f6e549]:
+                - generic [ref=f6e550]: 新增
+                - generic [ref=f6e551]: 文本
+                - generic [ref=f6e552]: 第 1/1 行
+              - generic [ref=f6e553]:
+                - generic [ref=f6e554]: 内部稿件 空侧
+                - generic [ref=f6e555]: 发布稿件 1 处 · ，微软操作系统长期存在的“推广应用”机制又一次被推到用户面前
+            - button "新增 文本 第 1/1 行 内部稿件 空侧 发布稿件 1 处 · dsfdsdsdsds" [ref=f6e556] [cursor=pointer]:
+              - generic [ref=f6e557]:
+                - generic [ref=f6e558]: 新增
+                - generic [ref=f6e559]: 文本
+                - generic [ref=f6e560]: 第 1/1 行
+              - generic [ref=f6e561]:
+                - generic [ref=f6e562]: 内部稿件 空侧
+                - generic [ref=f6e563]: 发布稿件 1 处 · dsfdsdsdsds
+            - button "新增 文本 第 1/1 行 内部稿件 空侧 发布稿件 1 处 · zxxxxxxxxxxxxxxxxxxxxxxx" [ref=f6e564] [cursor=pointer]:
+              - generic [ref=f6e565]:
+                - generic [ref=f6e566]: 新增
+                - generic [ref=f6e567]: 文本
+                - generic [ref=f6e568]: 第 1/1 行
+              - generic [ref=f6e569]:
+                - generic [ref=f6e570]: 内部稿件 空侧
+                - generic [ref=f6e571]: 发布稿件 1 处 · zxxxxxxxxxxxxxxxxxxxxxxx
+  - generic [ref=f6e286]:
+    - generic "Toggle devtools panel" [ref=f6e287] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f6e293] [cursor=pointer]

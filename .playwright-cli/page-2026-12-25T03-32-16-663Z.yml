@@ -1,0 +1,312 @@
+- generic [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - navigation "页面导航" [ref=f13e3]:
+      - link "结论列表" [ref=f13e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f13e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f13e6]:
+      - banner [ref=f13e7]:
+        - generic [ref=f13e9]:
+          - generic [ref=f13e10]: 任务类型
+          - generic [ref=f13e12] [cursor=pointer]:
+            - generic:
+              - combobox "按任务类型筛选" [ref=f13e14]
+              - generic [ref=f13e15]: 全部
+        - generic [ref=f13e20]:
+          - button "刷新" [ref=f13e113] [cursor=pointer]
+          - button "新建任务" [ref=f13e21] [cursor=pointer]
+      - generic [ref=f13e24]:
+        - table [ref=f13e26]:
+          - rowgroup [ref=f13e36]:
+            - row [ref=f13e37]:
+              - columnheader "编号" [ref=f13e38]
+              - columnheader "名称" [ref=f13e40]
+              - columnheader "任务类型" [ref=f13e42]
+              - columnheader "账号" [ref=f13e44]
+              - columnheader "任务规则" [ref=f13e46]
+              - columnheader "启用" [ref=f13e48]
+              - columnheader "上次触发" [ref=f13e50]
+              - columnheader "操作" [ref=f13e52]
+        - table [ref=f13e115]:
+          - rowgroup [ref=f13e125]:
+            - row [ref=f13e126]:
+              - cell "1" [ref=f13e127]
+              - cell "每日稿件比对任务名称很长很长很长用于验证省略与悬停提示" [ref=f13e129]:
+                - generic "每日稿件比对任务名称很长很长很长用于验证省略与悬停提示" [ref=f13e131]
+              - cell "稿件比对" [ref=f13e132]:
+                - generic "article_match" [ref=f13e134]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e135]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e137]
+              - cell "在上午 09:00" [ref=f13e138]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e140]: 在上午 09:00
+              - cell [ref=f13e141]:
+                - generic [ref=f13e143]:
+                  - switch "停用 每日稿件比对任务名称很长很长很长用于验证省略与悬停提示" [checked]
+                  - generic [ref=f13e144] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e146]
+              - cell [ref=f13e148]:
+                - generic [ref=f13e149]:
+                  - button "编辑" [ref=f13e150] [cursor=pointer]
+                  - button "删除" [ref=f13e152] [cursor=pointer]
+            - row [ref=f13e154]:
+              - cell "2" [ref=f13e155]
+              - cell "定时任务 2" [ref=f13e157]:
+                - generic "定时任务 2" [ref=f13e159]
+              - cell "稿件比对" [ref=f13e160]:
+                - generic "article_match" [ref=f13e162]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e163]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e165]
+              - cell "每隔 15 分钟, 在 上午 09:00 和 下午 06:59 之间, 星期一至星期五" [ref=f13e166]:
+                - generic "每隔 15 分钟, 在 上午 09:00 和 下午 06:59 之间, 星期一至星期五 */15 9-18 * * 1-5" [ref=f13e168]: 每隔 15 分钟, 在 上午 09:00 和 下午 06:59 之间, 星期一至星期五
+              - cell [ref=f13e169]:
+                - generic [ref=f13e171]:
+                  - switch "启用 定时任务 2"
+                  - generic [ref=f13e172] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e174]
+              - cell [ref=f13e176]:
+                - generic [ref=f13e177]:
+                  - button "编辑" [ref=f13e178] [cursor=pointer]
+                  - button "删除" [ref=f13e180] [cursor=pointer]
+            - row [ref=f13e182]:
+              - cell "3" [ref=f13e183]
+              - cell "定时任务 3" [ref=f13e185]:
+                - generic "定时任务 3" [ref=f13e187]
+              - cell "历史流程" [ref=f13e188]:
+                - generic "legacy" [ref=f13e190]: 历史流程
+              - cell "测试公众号" [ref=f13e191]:
+                - generic "测试公众号" [ref=f13e193]
+              - cell "在上午 09:00" [ref=f13e194]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e196]: 在上午 09:00
+              - cell [ref=f13e197]:
+                - generic [ref=f13e199]:
+                  - switch "停用 定时任务 3" [checked]
+                  - generic [ref=f13e200] [cursor=pointer]
+              - cell "未触发过" [ref=f13e202]
+              - cell [ref=f13e204]:
+                - generic [ref=f13e205]:
+                  - button "编辑" [ref=f13e206] [cursor=pointer]
+                  - button "删除" [ref=f13e208] [cursor=pointer]
+            - row [ref=f13e210]:
+              - cell "4" [ref=f13e211]
+              - cell "定时任务 4" [ref=f13e213]:
+                - generic "定时任务 4" [ref=f13e215]
+              - cell "稿件比对" [ref=f13e216]:
+                - generic "article_match" [ref=f13e218]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e219]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e221]
+              - cell "在上午 09:00" [ref=f13e222]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e224]: 在上午 09:00
+              - cell [ref=f13e225]:
+                - generic [ref=f13e227]:
+                  - switch "启用 定时任务 4"
+                  - generic [ref=f13e228] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e230]
+              - cell [ref=f13e232]:
+                - generic [ref=f13e233]:
+                  - button "编辑" [ref=f13e234] [cursor=pointer]
+                  - button "删除" [ref=f13e236] [cursor=pointer]
+            - row [ref=f13e238]:
+              - cell "5" [ref=f13e239]
+              - cell "定时任务 5" [ref=f13e241]:
+                - generic "定时任务 5" [ref=f13e243]
+              - cell "稿件比对" [ref=f13e244]:
+                - generic "article_match" [ref=f13e246]: 稿件比对
+              - cell "—" [ref=f13e247]
+              - cell "在上午 09:00" [ref=f13e249]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e251]: 在上午 09:00
+              - cell [ref=f13e252]:
+                - generic [ref=f13e254]:
+                  - switch "停用 定时任务 5" [checked]
+                  - generic [ref=f13e255] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e257]
+              - cell [ref=f13e259]:
+                - generic [ref=f13e260]:
+                  - button "编辑" [ref=f13e261] [cursor=pointer]
+                  - button "删除" [ref=f13e263] [cursor=pointer]
+            - row [ref=f13e265]:
+              - cell "6" [ref=f13e266]
+              - cell "定时任务 6" [ref=f13e268]:
+                - generic "定时任务 6" [ref=f13e270]
+              - cell "历史流程" [ref=f13e271]:
+                - generic "legacy" [ref=f13e273]: 历史流程
+              - cell "测试公众号" [ref=f13e274]:
+                - generic "测试公众号" [ref=f13e276]
+              - cell "在上午 09:00" [ref=f13e277]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e279]: 在上午 09:00
+              - cell [ref=f13e280]:
+                - generic [ref=f13e282]:
+                  - switch "启用 定时任务 6"
+                  - generic [ref=f13e283] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e285]
+              - cell [ref=f13e287]:
+                - generic [ref=f13e288]:
+                  - button "编辑" [ref=f13e289] [cursor=pointer]
+                  - button "删除" [ref=f13e291] [cursor=pointer]
+            - row [ref=f13e293]:
+              - cell "7" [ref=f13e294]
+              - cell "定时任务 7" [ref=f13e296]:
+                - generic "定时任务 7" [ref=f13e298]
+              - cell "稿件比对" [ref=f13e299]:
+                - generic "article_match" [ref=f13e301]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e302]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e304]
+              - cell "在上午 09:00" [ref=f13e305]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e307]: 在上午 09:00
+              - cell [ref=f13e308]:
+                - generic [ref=f13e310]:
+                  - switch "停用 定时任务 7" [checked]
+                  - generic [ref=f13e311] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e313]
+              - cell [ref=f13e315]:
+                - generic [ref=f13e316]:
+                  - button "编辑" [ref=f13e317] [cursor=pointer]
+                  - button "删除" [ref=f13e319] [cursor=pointer]
+            - row [ref=f13e321]:
+              - cell "8" [ref=f13e322]
+              - cell "定时任务 8" [ref=f13e324]:
+                - generic "定时任务 8" [ref=f13e326]
+              - cell "稿件比对" [ref=f13e327]:
+                - generic "article_match" [ref=f13e329]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e330]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e332]
+              - cell "在上午 09:00" [ref=f13e333]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e335]: 在上午 09:00
+              - cell [ref=f13e336]:
+                - generic [ref=f13e338]:
+                  - switch "启用 定时任务 8"
+                  - generic [ref=f13e339] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e341]
+              - cell [ref=f13e343]:
+                - generic [ref=f13e344]:
+                  - button "编辑" [ref=f13e345] [cursor=pointer]
+                  - button "删除" [ref=f13e347] [cursor=pointer]
+            - row [ref=f13e349]:
+              - cell "9" [ref=f13e350]
+              - cell "定时任务 9" [ref=f13e352]:
+                - generic "定时任务 9" [ref=f13e354]
+              - cell "历史流程" [ref=f13e355]:
+                - generic "legacy" [ref=f13e357]: 历史流程
+              - cell "测试公众号" [ref=f13e358]:
+                - generic "测试公众号" [ref=f13e360]
+              - cell "在上午 09:00" [ref=f13e361]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e363]: 在上午 09:00
+              - cell [ref=f13e364]:
+                - generic [ref=f13e366]:
+                  - switch "停用 定时任务 9" [checked]
+                  - generic [ref=f13e367] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e369]
+              - cell [ref=f13e371]:
+                - generic [ref=f13e372]:
+                  - button "编辑" [ref=f13e373] [cursor=pointer]
+                  - button "删除" [ref=f13e375] [cursor=pointer]
+            - row [ref=f13e377]:
+              - cell "10" [ref=f13e378]
+              - cell "定时任务 10" [ref=f13e380]:
+                - generic "定时任务 10" [ref=f13e382]
+              - cell "稿件比对" [ref=f13e383]:
+                - generic "article_match" [ref=f13e385]: 稿件比对
+              - cell "—" [ref=f13e386]
+              - cell "在上午 09:00" [ref=f13e388]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e390]: 在上午 09:00
+              - cell [ref=f13e391]:
+                - generic [ref=f13e393]:
+                  - switch "启用 定时任务 10"
+                  - generic [ref=f13e394] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e396]
+              - cell [ref=f13e398]:
+                - generic [ref=f13e399]:
+                  - button "编辑" [ref=f13e400] [cursor=pointer]
+                  - button "删除" [ref=f13e402] [cursor=pointer]
+            - row [ref=f13e404]:
+              - cell "11" [ref=f13e405]
+              - cell "定时任务 11" [ref=f13e407]:
+                - generic "定时任务 11" [ref=f13e409]
+              - cell "稿件比对" [ref=f13e410]:
+                - generic "article_match" [ref=f13e412]: 稿件比对
+              - cell "另一个很长的公众号名称用于测试省略" [ref=f13e413]:
+                - generic "另一个很长的公众号名称用于测试省略" [ref=f13e415]
+              - cell "在上午 09:00" [ref=f13e416]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e418]: 在上午 09:00
+              - cell [ref=f13e419]:
+                - generic [ref=f13e421]:
+                  - switch "停用 定时任务 11" [checked]
+                  - generic [ref=f13e422] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e424]
+              - cell [ref=f13e426]:
+                - generic [ref=f13e427]:
+                  - button "编辑" [ref=f13e428] [cursor=pointer]
+                  - button "删除" [ref=f13e430] [cursor=pointer]
+            - row [ref=f13e432]:
+              - cell "12" [ref=f13e433]
+              - cell "定时任务 12" [ref=f13e435]:
+                - generic "定时任务 12" [ref=f13e437]
+              - cell "历史流程" [ref=f13e438]:
+                - generic "legacy" [ref=f13e440]: 历史流程
+              - cell "测试公众号" [ref=f13e441]:
+                - generic "测试公众号" [ref=f13e443]
+              - cell "在上午 09:00" [ref=f13e444]:
+                - generic "在上午 09:00 0 9 * * *" [ref=f13e446]: 在上午 09:00
+              - cell [ref=f13e447]:
+                - generic [ref=f13e449]:
+                  - switch "启用 定时任务 12"
+                  - generic [ref=f13e450] [cursor=pointer]
+              - cell "2026/11/23 10:00:00" [ref=f13e452]
+              - cell [ref=f13e454]:
+                - generic [ref=f13e455]:
+                  - button "编辑" [ref=f13e456] [cursor=pointer]
+                  - button "删除" [ref=f13e458] [cursor=pointer]
+      - generic [ref=f13e85]:
+        - generic [ref=f13e86]: 共 12 条
+        - generic [ref=f13e89] [cursor=pointer]:
+          - generic:
+            - combobox [ref=f13e91]
+            - generic [ref=f13e92]: 20条/页
+        - button "上一页" [disabled] [ref=f13e97]
+        - list [ref=f13e98]:
+          - listitem "第 1 页" [ref=f13e99]: "1"
+        - button "下一页" [disabled] [ref=f13e100]
+      - dialog "新建定时任务" [ref=f13e461]:
+        - generic [ref=f13e462]:
+          - banner [ref=f13e463]:
+            - heading "新建定时任务" [level=2] [ref=f13e464]
+            - button "关闭此对话框" [ref=f13e465] [cursor=pointer]
+          - generic [ref=f13e470]:
+            - generic [ref=f13e471]:
+              - generic [ref=f13e472]: "*名称"
+              - textbox "*名称" [ref=f13e476]:
+                - /placeholder: 任务名称，全局唯一
+                - text: 验收任务A
+            - generic [ref=f13e477]:
+              - generic [ref=f13e478]: "*任务类型"
+              - generic [ref=f13e481] [cursor=pointer]:
+                - generic:
+                  - combobox "*任务类型" [active] [ref=f13e483]
+                  - generic [ref=f13e484]: 稿件比对
+            - generic [ref=f13e489]:
+              - generic [ref=f13e490]: "*公众号"
+              - textbox "*公众号" [ref=f13e494]:
+                - /placeholder: 请输入公众号
+            - group "*任务规则" [ref=f13e495]:
+              - generic [ref=f13e498]:
+                - generic [ref=f13e500]:
+                  - generic [ref=f13e501]: 每年
+                  - text: 的
+                  - generic [ref=f13e507]: 每月
+                  - text: 的
+                  - generic [ref=f13e513]: 每日
+                  - generic [ref=f13e519]: 一周中的每一天
+                  - text: 的
+                  - generic [ref=f13e525]: 每小时
+                  - text: ":"
+                  - generic [ref=f13e531]: 每分钟
+                - paragraph [ref=f13e537]:
+                  - generic [ref=f13e538]: 表达式
+                  - generic [ref=f13e539]: 尚未生成
+                - generic [ref=f13e540]: 五段式 cron：分钟 小时 日 月 星期
+          - contentinfo [ref=f13e541]:
+            - button "取消" [ref=f13e542] [cursor=pointer]
+            - button "创建" [ref=f13e544] [cursor=pointer]
+  - generic [ref=f13e101]:
+    - generic "Toggle devtools panel" [ref=f13e102] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f13e108] [cursor=pointer]

@@ -1,0 +1,161 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - navigation "页面导航" [ref=f6e3]:
+      - link "结论列表" [ref=f6e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f6e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f6e6]:
+      - banner [ref=f6e7]:
+        - generic [ref=f6e8]:
+          - generic [ref=f6e9]:
+            - generic [ref=f6e10]: 任务类型
+            - generic [ref=f6e12] [cursor=pointer]:
+              - generic:
+                - combobox "任务类型" [ref=f6e14]
+                - generic [ref=f6e15]: 稿件比对
+          - generic [ref=f6e20]:
+            - generic [ref=f6e21]: 公众号名
+            - generic [ref=f6e23] [cursor=pointer]:
+              - generic:
+                - combobox "公众号名" [ref=f6e25]
+                - generic [ref=f6e26]: 全部
+          - generic [ref=f6e31]:
+            - generic [ref=f6e32]: 搜索
+            - textbox "搜索" [ref=f6e35]:
+              - /placeholder: 按稿件名检索
+          - generic "未匹配到内部稿，或匹配成功且存在差异；两侧完全一致与未完成比对不在其中" [ref=f6e37] [cursor=pointer]:
+            - generic [ref=f6e38]:
+              - checkbox "仅看疑似审核未完成或有差异"
+            - generic [ref=f6e40]: 仅看疑似审核未完成或有差异
+      - generic [ref=f6e42]:
+        - table [ref=f6e44]:
+          - rowgroup [ref=f6e56]:
+            - row [ref=f6e57]:
+              - columnheader "编号" [ref=f6e58]
+              - columnheader "公众号名" [ref=f6e60]
+              - columnheader "发布稿件名" [ref=f6e62]
+              - columnheader "发布时间" [ref=f6e64]
+              - columnheader "审核完成稿件名" [ref=f6e66]
+              - columnheader "审核完成时间" [ref=f6e68]
+              - columnheader "结果" [ref=f6e70]
+              - columnheader "状态" [ref=f6e72]
+              - columnheader "创建时间" [ref=f6e74]
+              - columnheader "操作" [ref=f6e76]
+        - table [ref=f6e82]:
+          - rowgroup [ref=f6e94]:
+            - row [ref=f6e95]:
+              - cell "1" [ref=f6e96]
+              - cell "城市更新研究院" [ref=f6e98]:
+                - generic "城市更新研究院" [ref=f6e100]
+              - cell [ref=f6e101]:
+                - link "硬盘平白少2.43GB，Windows又偷偷往系统里塞应用了" [ref=f6e103] [cursor=pointer]:
+                  - /url: https://example.com/9001
+              - cell "2026/11/23 09:00:00 早于审核完成时间" [ref=f6e104]:
+                - generic [ref=f6e106]:
+                  - generic [ref=f6e107]: 2026/11/23 09:00:00
+                  - generic: 早于审核完成时间
+              - cell "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e108]:
+                - generic "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e110]
+              - cell "2026/11/23 10:00:00" [ref=f6e111]
+              - cell "新增 3 修改 1" [ref=f6e113]:
+                - generic [ref=f6e115]:
+                  - generic [ref=f6e116]: 新增 3
+                  - generic [ref=f6e117]: 修改 1
+              - cell "已完成" [ref=f6e118]
+              - cell "2026/11/23 10:00:00" [ref=f6e120]
+              - cell [ref=f6e122]:
+                - button "查看详情" [ref=f6e124] [cursor=pointer]
+            - row [ref=f6e126]:
+              - cell "2" [ref=f6e127]
+              - cell "—" [ref=f6e129]
+              - cell [ref=f6e131]:
+                - link "发布稿件（构造样本：段落换序）" [ref=f6e133] [cursor=pointer]:
+                  - /url: https://example.com/9005
+              - cell "2026/11/23 09:00:00" [ref=f6e134]
+              - cell "未找到审核完成稿件" [ref=f6e138]
+              - cell "—" [ref=f6e140]
+              - cell "疑似审核未完成" [ref=f6e142]
+              - cell "已完成" [ref=f6e144]
+              - cell "2026/11/23 10:02:00" [ref=f6e146]
+              - cell "查看详情" [ref=f6e148]
+            - row [ref=f6e150]:
+              - cell "3" [ref=f6e151]
+              - cell "某省广播电视总台融媒体中心新闻综合频道官方公众平台" [ref=f6e153]:
+                - generic "某省广播电视总台融媒体中心新闻综合频道官方公众平台" [ref=f6e155]
+              - cell [ref=f6e156]:
+                - link "硬盘平白少2.43GB，Windows又偷偷往系统里塞应用了" [ref=f6e158] [cursor=pointer]:
+                  - /url: https://example.com/9006
+              - cell "2026/11/23 12:00:00" [ref=f6e159]
+              - cell "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e163]:
+                - generic "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e165]
+              - cell "2026/11/23 10:00:00" [ref=f6e166]
+              - cell "新增 4" [ref=f6e168]
+              - cell "失败" [ref=f6e172]
+              - cell "2026/11/23 10:04:00" [ref=f6e174]
+              - cell [ref=f6e176]:
+                - button "查看详情" [ref=f6e178] [cursor=pointer]
+            - row [ref=f6e180]:
+              - cell "4" [ref=f6e181]
+              - cell "城市更新研究院" [ref=f6e183]:
+                - generic "城市更新研究院" [ref=f6e185]
+              - cell [ref=f6e186]:
+                - link "硬盘平白少2.43GB，Windows又偷偷往系统里塞应用了" [ref=f6e188] [cursor=pointer]:
+                  - /url: https://example.com/9007
+              - cell "2026/11/23 09:00:00 早于审核完成时间" [ref=f6e189]:
+                - generic [ref=f6e191]:
+                  - generic [ref=f6e192]: 2026/11/23 09:00:00
+                  - generic: 早于审核完成时间
+              - cell "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e193]:
+                - generic "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e195]
+              - cell "2026/11/23 10:00:00" [ref=f6e196]
+              - cell "新增 3 修改 1" [ref=f6e198]:
+                - generic [ref=f6e200]:
+                  - generic [ref=f6e201]: 新增 3
+                  - generic [ref=f6e202]: 修改 1
+              - cell "已完成" [ref=f6e203]
+              - cell "2026/11/23 10:06:00" [ref=f6e205]
+              - cell [ref=f6e207]:
+                - button "查看详情" [ref=f6e209] [cursor=pointer]
+            - row [ref=f6e211]:
+              - cell "5" [ref=f6e212]
+              - cell "—" [ref=f6e214]
+              - cell [ref=f6e216]:
+                - link "发布稿件（构造样本：段落换序）" [ref=f6e218] [cursor=pointer]:
+                  - /url: https://example.com/9011
+              - cell "2026/11/23 09:00:00" [ref=f6e219]
+              - cell "未找到审核完成稿件" [ref=f6e223]
+              - cell "—" [ref=f6e225]
+              - cell "疑似审核未完成" [ref=f6e227]
+              - cell "已完成" [ref=f6e229]
+              - cell "2026/11/23 10:08:00" [ref=f6e231]
+              - cell "查看详情" [ref=f6e233]
+            - row [ref=f6e235]:
+              - cell "6" [ref=f6e236]
+              - cell "某省广播电视总台融媒体中心新闻综合频道官方公众平台" [ref=f6e238]:
+                - generic "某省广播电视总台融媒体中心新闻综合频道官方公众平台" [ref=f6e240]
+              - cell [ref=f6e241]:
+                - link "硬盘平白少2.43GB，Windows又偷偷往系统里塞应用了" [ref=f6e243] [cursor=pointer]:
+                  - /url: https://example.com/9012
+              - cell "2026/11/23 12:00:00" [ref=f6e244]
+              - cell "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e248]:
+                - generic "2.43GB的“惊喜”又来了！Windows十几年的推广执念太让人无奈" [ref=f6e250]
+              - cell "2026/11/23 10:00:00" [ref=f6e251]
+              - cell "新增 4" [ref=f6e253]
+              - cell "失败" [ref=f6e257]
+              - cell "2026/11/23 10:10:00" [ref=f6e259]
+              - cell [ref=f6e261]:
+                - button "查看详情" [ref=f6e263] [cursor=pointer]
+      - generic [ref=f6e270]:
+        - generic [ref=f6e271]: 共 6 条
+        - generic [ref=f6e274] [cursor=pointer]:
+          - generic:
+            - combobox [ref=f6e276]
+            - generic [ref=f6e277]: 20条/页
+        - button "上一页" [disabled] [ref=f6e282]
+        - list [ref=f6e283]:
+          - listitem "第 1 页" [ref=f6e284]: "1"
+        - button "下一页" [disabled] [ref=f6e285]
+  - generic [ref=f6e286]:
+    - generic "Toggle devtools panel" [ref=f6e287] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f6e293] [cursor=pointer]

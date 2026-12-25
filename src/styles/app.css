@@ -1,6 +1,15 @@
 /* 全局基座：只在对照区之外生效，对照区样式集中在 styles/diff.css。 */
 :root {
-  /* 与 antd 亮色 token 对齐的取值，供自绘部分复用 */
+  /* Element Plus 主色对齐项目强调色，派生色阶按 EP 规则由主色与白/黑混合得到 */
+  --el-color-primary: #4c8ef7;
+  --el-color-primary-light-3: #82b0f9;
+  --el-color-primary-light-5: #a6c7fb;
+  --el-color-primary-light-7: #c9ddfd;
+  --el-color-primary-light-8: #dbe8fd;
+  --el-color-primary-light-9: #edf4fe;
+  --el-color-primary-dark-2: #3d72c6;
+  --el-font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  /* 自绘区（对照区与列表摘要）沿用的亮色语义取值，不随组件库变化 */
   --pm-bg: #ffffff;
   --pm-panel: #fafafa;
   --pm-panel-2: #f0f0f0;

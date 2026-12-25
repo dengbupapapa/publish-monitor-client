@@ -293,13 +293,13 @@ function updateQuery(patch) {
   router.push({ query: toListQuery({ ...explicitState.value, ...patch }) })
 }
 
-function onScopeChange(event) {
-  const checked = Boolean(event.target.checked)
+function onScopeChange(checked) {
+  const next = Boolean(checked)
   // 缓存只在这里写：加载或地址恢复都不回写，否则分享链接会改掉本地偏好
-  cachedAttention.value = checked
-  writeAttentionOnly(checked)
+  cachedAttention.value = next
+  writeAttentionOnly(next)
   // 集合变了，页码也必须回到第一页
-  updateQuery({ scope: checked ? WARN_SCOPE : '', page: 1 })
+  updateQuery({ scope: next ? WARN_SCOPE : '', page: 1 })
 }
 
 // 输入框持输入态（允许有尾部空白），地址持归一态；两者只在值不同时互相推动
@@ -336,25 +336,20 @@ watch(
   },
 )
 
-function onTableChange(pagination) {
-  updateQuery({ page: pagination.current, size: pagination.pageSize })
+function onPageChange(page) {
+  updateQuery({ page })
 }
 
-const pagination = computed(() => ({
-  current: state.value.page,
-  pageSize: state.value.size,
-  total: pageData.value.total,
-  showSizeChanger: true,
-  pageSizeOptions: SIZE_OPTIONS.map(String),
-  showTotal: (total) => `共 ${total} 条`,
-}))
+function onPageSizeChange(size) {
+  updateQuery({ page: 1, size })
+}
 
 const columns = [
   { title: '编号', key: 'ordinal', width: 72 },
-  { title: '公众号名', key: 'account', width: 150, ellipsis: true },
-  { title: '发布稿件名', key: 'input', ellipsis: true },
+  { title: '公众号名', key: 'account', width: 150 },
+  { title: '发布稿件名', key: 'input', minWidth: 212 },
   { title: '发布时间', key: 'source_post_time', width: 170 },
-  { title: '审核完成稿件名', key: 'reference', ellipsis: true },
+  { title: '审核完成稿件名', key: 'reference', minWidth: 212 },
   { title: '审核完成时间', key: 'source_complete_time', width: 170 },
   { title: '结果', key: 'result', width: 240 },
   { title: '状态', key: 'status', width: 96 },
@@ -364,10 +359,10 @@ const columns = [
 
 const RESULT_COLORS = {
   suspectedUnreviewed: 'warning',
-  notCompared: 'default',
-  pending: 'default',
-  processing: 'processing',
-  failed: 'error',
+  notCompared: 'info',
+  pending: 'info',
+  processing: 'primary',
+  failed: 'danger',
 }
 
 // 序号按页码与条数派生，与结论编号无关；行标识仍由 row-key 取 record.id
@@ -441,154 +436,193 @@ function openDetail(record) {
       <div class="filters">
         <div class="filter-field">
           <span class="filter-label">任务类型</span>
-          <a-select
-            :value="state.jobType"
+          <el-select
+            :model-value="state.jobType"
             class="dimension-filter"
-            :options="jobTypeOptions"
             aria-label="任务类型"
+            :empty-values="[null, undefined]"
             @change="onJobTypeChange"
-          />
+          >
+            <el-option
+              v-for="option in jobTypeOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
         </div>
         <div class="filter-field">
           <span class="filter-label">公众号名</span>
-          <a-select
-            :value="state.bizScope"
+          <el-select
+            :model-value="state.bizScope"
             class="dimension-filter"
-            :options="bizScopeOptions"
             aria-label="公众号名"
+            :empty-values="[null, undefined]"
             @change="onBizScopeChange"
-          />
+          >
+            <el-option
+              v-for="option in bizScopeOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
         </div>
         <div class="filter-field">
           <span class="filter-label">搜索</span>
-          <a-input-search
-            :value="keywordInput"
+          <el-input
+            :model-value="keywordInput"
             class="keyword-filter"
             placeholder="按稿件名检索"
             aria-label="搜索"
-            allow-clear
+            clearable
             :maxlength="KEYWORD_MAX_LENGTH"
-            @update:value="onKeywordValue"
-            @search="commitKeyword"
+            @update:model-value="onKeywordValue"
+            @keyup.enter="commitKeyword"
           />
         </div>
-        <a-checkbox
-          :checked="attentionOnly"
+        <el-checkbox
+          :model-value="attentionOnly"
           class="scope-filter"
           title="未匹配到内部稿，或匹配成功且存在差异；两侧完全一致与未完成比对不在其中"
           @change="onScopeChange"
         >
           仅看疑似审核未完成或有差异
-        </a-checkbox>
+        </el-checkbox>
       </div>
     </header>
 
-    <a-alert
+    <el-alert
       v-if="errorMessage"
       class="load-error"
       type="error"
+      :closable="false"
       show-icon
-      :message="`加载失败：${errorMessage}`"
-      description="请确认后端服务已启动，然后重试。"
+      :title="`加载失败：${errorMessage}`"
     >
-      <template #action>
-        <a-button size="small" @click="load">重试</a-button>
-      </template>
-    </a-alert>
+      <div class="load-error-body">
+        <span>请确认后端服务已启动，然后重试。</span>
+        <el-button size="small" @click="load">重试</el-button>
+      </div>
+    </el-alert>
 
-    <a-table
-      :columns="columns"
-      :data-source="errorMessage ? [] : rows"
-      :loading="loading"
-      :pagination="pagination"
-      :scroll="{ x: 1580 }"
-      :row-key="(record) => record.id"
-      size="middle"
-      @change="onTableChange"
+    <el-table
+      :data="errorMessage ? [] : rows"
+      row-key="id"
+      v-loading="loading"
+      class="result-table"
     >
-      <template #bodyCell="{ column, record }">
-        <template v-if="column.key === 'ordinal'">
-          <span class="mono" :title="`结论 #${record.id}`">{{ record.ordinal }}</span>
-        </template>
+      <el-table-column
+        v-for="column in columns"
+        :key="column.key"
+        :label="column.title"
+        :width="column.width"
+        :min-width="column.minWidth"
+        :fixed="column.fixed"
+      >
+        <template #default="{ row: record }">
+          <template v-if="column.key === 'ordinal'">
+            <span class="mono" :title="`结论 #${record.id}`">{{ record.ordinal }}</span>
+          </template>
 
-        <template v-else-if="column.key === 'account'">
-          <span v-if="accountName(record)" class="account" :title="accountName(record)">
-            {{ accountName(record) }}
-          </span>
-          <span v-else class="placeholder">—</span>
-        </template>
+          <template v-else-if="column.key === 'account'">
+            <span v-if="accountName(record)" class="account" :title="accountName(record)">
+              {{ accountName(record) }}
+            </span>
+            <span v-else class="placeholder">—</span>
+          </template>
 
-        <template v-else-if="column.key === 'status'">
-          <a-tag :color="STATUS_COLORS[record.status] || 'default'">
-            {{ STATUS_LABELS[record.status] || record.status }}
-          </a-tag>
-        </template>
+          <template v-else-if="column.key === 'status'">
+            <el-tag :type="STATUS_COLORS[record.status] || 'info'">
+              {{ STATUS_LABELS[record.status] || record.status }}
+            </el-tag>
+          </template>
 
-        <template v-else-if="column.key === 'reference'">
-          <span v-if="record.reference && record.reference.title" :title="record.reference.title">
-            {{ record.reference.title }}
-          </span>
-          <span v-else class="placeholder">未找到审核完成稿件</span>
-        </template>
-
-        <template v-else-if="column.key === 'input'">
-          <a
-            :href="record.input.business_id"
-            target="_blank"
-            rel="noopener noreferrer"
-            :title="record.input.title || '（无标题）'"
-          >
-            {{ record.input.title || '（无标题）' }}
-          </a>
-        </template>
-
-        <template v-else-if="column.key === 'source_post_time'">
-          <div class="time-cell">
-            <span class="time">{{ formatTime(record.input?.source_post_time) }}</span>
-            <a-tag v-if="isPostBeforeReview(record)" color="gold" class="early-tag">早于审核完成时间</a-tag>
-          </div>
-        </template>
-
-        <template v-else-if="column.key === 'source_complete_time'">
-          <span class="time">{{ formatTime(record.reference?.source_complete_time) }}</span>
-        </template>
-
-        <template v-else-if="column.key === 'result'">
-          <span v-if="record.result.tone === 'same'" class="summary-same">{{ record.result.text }}</span>
-          <span v-else-if="record.result.tone === 'counts'" class="summary">
-            <span v-if="!record.result.parts.length">{{ record.result.text }}</span>
+          <template v-else-if="column.key === 'reference'">
             <span
-              v-for="part in record.result.parts"
-              :key="part.kind"
-              :class="`summary-${part.kind}`"
-              >{{ KIND_LABELS[part.kind] }} {{ part.count }}</span
+              v-if="record.reference && record.reference.title"
+              class="cell-ellipsis"
+              :title="record.reference.title"
             >
-          </span>
-          <a-tooltip v-else :title="record.result.hint">
-            <a-tag :color="RESULT_COLORS[record.result.tone] || 'default'">
-              {{ record.result.text }}
-            </a-tag>
-          </a-tooltip>
-        </template>
+              {{ record.reference.title }}
+            </span>
+            <span v-else class="placeholder">未找到审核完成稿件</span>
+          </template>
 
-        <template v-else-if="column.key === 'created_at'">
-          <span class="time">{{ formatTime(record.created_at) }}</span>
-        </template>
+          <template v-else-if="column.key === 'input'">
+            <a
+              class="cell-ellipsis"
+              :href="record.input.business_id"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="record.input.title || '（无标题）'"
+            >
+              {{ record.input.title || '（无标题）' }}
+            </a>
+          </template>
 
-        <template v-else-if="column.key === 'actions'">
-          <a-button v-if="isEnterable(record)" type="link" size="small" @click="openDetail(record)">
-            查看详情
-          </a-button>
-          <a-tooltip v-else title="只有匹配成功的结论才有可比较的差异明细">
-            <span class="disabled-link" aria-disabled="true">查看详情</span>
-          </a-tooltip>
+          <template v-else-if="column.key === 'source_post_time'">
+            <div class="time-cell">
+              <span class="time">{{ formatTime(record.input?.source_post_time) }}</span>
+              <el-tag v-if="isPostBeforeReview(record)" type="warning" class="early-tag">
+                早于审核完成时间
+              </el-tag>
+            </div>
+          </template>
+
+          <template v-else-if="column.key === 'source_complete_time'">
+            <span class="time">{{ formatTime(record.reference?.source_complete_time) }}</span>
+          </template>
+
+          <template v-else-if="column.key === 'result'">
+            <span v-if="record.result.tone === 'same'" class="summary-same">{{ record.result.text }}</span>
+            <span v-else-if="record.result.tone === 'counts'" class="summary">
+              <span v-if="!record.result.parts.length">{{ record.result.text }}</span>
+              <span
+                v-for="part in record.result.parts"
+                :key="part.kind"
+                :class="`summary-${part.kind}`"
+                >{{ KIND_LABELS[part.kind] }} {{ part.count }}</span
+              >
+            </span>
+            <el-tooltip v-else :content="record.result.hint">
+              <el-tag :type="RESULT_COLORS[record.result.tone] || 'info'">
+                {{ record.result.text }}
+              </el-tag>
+            </el-tooltip>
+          </template>
+
+          <template v-else-if="column.key === 'created_at'">
+            <span class="time">{{ formatTime(record.created_at) }}</span>
+          </template>
+
+          <template v-else-if="column.key === 'actions'">
+            <el-button v-if="isEnterable(record)" link type="primary" size="small" @click="openDetail(record)">
+              查看详情
+            </el-button>
+            <el-tooltip v-else content="只有匹配成功的结论才有可比较的差异明细">
+              <span class="disabled-link" aria-disabled="true">查看详情</span>
+            </el-tooltip>
+          </template>
         </template>
+      </el-table-column>
+
+      <template #empty>
+        <el-empty :description="emptyDescription" />
       </template>
+    </el-table>
 
-      <template #emptyText>
-        <a-empty :description="emptyDescription" />
-      </template>
-    </a-table>
+    <div class="table-pagination">
+      <el-pagination
+        layout="total, sizes, prev, pager, next"
+        :total="pageData.total"
+        :page-sizes="SIZE_OPTIONS"
+        :current-page="state.page"
+        :page-size="state.size"
+        @current-change="onPageChange"
+        @size-change="onPageSizeChange"
+      />
+    </div>
   </div>
 </template>
 
@@ -644,8 +678,27 @@ function openDetail(record) {
   margin-bottom: 16px;
 }
 
+.load-error-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .mono {
   font-family: ui-monospace, Consolas, 'Courier New', monospace;
+}
+
+.cell-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 
 .account {

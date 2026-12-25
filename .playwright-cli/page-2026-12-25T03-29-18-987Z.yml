@@ -1,0 +1,54 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - navigation "页面导航" [ref=f12e3]:
+      - link "结论列表" [ref=f12e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f12e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f12e6]:
+      - banner [ref=f12e7]:
+        - generic [ref=f12e9]:
+          - generic [ref=f12e10]: 任务类型
+          - generic [ref=f12e12] [cursor=pointer]:
+            - generic:
+              - combobox "按任务类型筛选" [ref=f12e14]
+              - generic [ref=f12e15]: 全部
+        - generic [ref=f12e20]:
+          - button "刷新" [ref=f12e21] [cursor=pointer]
+          - button "新建任务" [ref=f12e23] [cursor=pointer]
+      - alert [ref=f12e476]:
+        - generic [ref=f12e480]:
+          - generic [ref=f12e481]: 加载失败：模拟服务端错误
+          - paragraph [ref=f12e482]:
+            - generic [ref=f12e483]:
+              - generic [ref=f12e484]: 请确认后端服务已启动，然后重试。
+              - button "重试" [ref=f12e485] [cursor=pointer]
+      - generic [ref=f12e26]:
+        - table [ref=f12e28]:
+          - rowgroup [ref=f12e38]:
+            - row [ref=f12e39]:
+              - columnheader "编号" [ref=f12e40]
+              - columnheader "名称" [ref=f12e42]
+              - columnheader "任务类型" [ref=f12e44]
+              - columnheader "账号" [ref=f12e46]
+              - columnheader "任务规则" [ref=f12e48]
+              - columnheader "启用" [ref=f12e50]
+              - columnheader "上次触发" [ref=f12e52]
+              - columnheader "操作" [ref=f12e54]
+        - generic [ref=f12e59]:
+          - table:
+            - rowgroup
+          - paragraph [ref=f12e508]: 暂时无法获取数据
+      - generic [ref=f12e410]:
+        - generic [ref=f12e411]: 共 0 条
+        - generic [ref=f12e414] [cursor=pointer]:
+          - generic:
+            - combobox [ref=f12e416]
+            - generic [ref=f12e417]: 20条/页
+        - button "上一页" [disabled] [ref=f12e422]
+        - list [ref=f12e423]:
+          - listitem "第 1 页" [ref=f12e424]: "1"
+        - button "下一页" [disabled] [ref=f12e425]
+  - generic [ref=f12e426]:
+    - generic "Toggle devtools panel" [ref=f12e427] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f12e433] [cursor=pointer]

@@ -102,7 +102,7 @@ function backToList() {
 <template>
   <div class="detail-page">
     <header class="detail-head">
-      <a-button type="link" size="small" @click="backToList">← 返回列表</a-button>
+      <el-button link type="primary" size="small" @click="backToList">← 返回列表</el-button>
       <span v-if="view" class="detail-meta detail-account" :title="view.bizScope || undefined">
         公众号：{{ view.bizScope || '—' }}
       </span>
@@ -113,35 +113,38 @@ function backToList() {
 
     <div class="detail-body">
       <div v-if="loading" class="state">
-        <a-spin size="large" tip="正在加载对照…">
-          <div class="spin-holder"></div>
-        </a-spin>
+        <!-- Element Plus 没有 Spin 组件，用加载指令等价承载转圈与提示文案 -->
+        <div
+          v-loading="true"
+          class="spin-holder"
+          element-loading-text="正在加载对照…"
+        ></div>
       </div>
 
-      <a-result
+      <el-result
         v-else-if="notFound"
         class="state"
-        status="warning"
+        icon="warning"
         title="这条结论不可渲染"
         sub-title="只有匹配成功且带差异明细的结论才能查看对照。"
       >
         <template #extra>
-          <a-button type="primary" @click="backToList">返回列表</a-button>
+          <el-button type="primary" @click="backToList">返回列表</el-button>
         </template>
-      </a-result>
+      </el-result>
 
-      <a-result
+      <el-result
         v-else-if="errorMessage"
         class="state"
-        status="error"
+        icon="error"
         title="加载失败"
         :sub-title="errorMessage"
       >
         <template #extra>
-          <a-button type="primary" @click="load">重试</a-button>
-          <a-button @click="backToList">返回列表</a-button>
+          <el-button type="primary" @click="load">重试</el-button>
+          <el-button @click="backToList">返回列表</el-button>
         </template>
-      </a-result>
+      </el-result>
 
       <DiffWorkspace
         v-else-if="view"

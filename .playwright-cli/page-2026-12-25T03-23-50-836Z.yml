@@ -1,0 +1,66 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation "页面导航" [ref=e3]:
+      - link "结论列表" [ref=e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=e18]:
+      - banner [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - generic [ref=e22]: 任务类型
+            - generic [ref=e24] [cursor=pointer]:
+              - generic:
+                - combobox "任务类型" [expanded] [active] [ref=e26]
+                - generic [ref=e27]: 稿件比对
+          - generic [ref=e32]:
+            - generic [ref=e33]: 公众号名
+            - generic [ref=e35] [cursor=pointer]:
+              - generic:
+                - combobox "公众号名" [ref=e37]
+                - generic [ref=e38]: 另一个很长的公众号名称用于测试省略
+          - generic [ref=e43]:
+            - generic [ref=e44]: 搜索
+            - textbox "搜索" [ref=e47]:
+              - /placeholder: 按稿件名检索
+          - generic "未匹配到内部稿，或匹配成功且存在差异；两侧完全一致与未完成比对不在其中" [ref=e49] [cursor=pointer]:
+            - generic [ref=e50]:
+              - checkbox "仅看疑似审核未完成或有差异"
+            - generic [ref=e52]: 仅看疑似审核未完成或有差异
+      - generic [ref=e54]:
+        - table [ref=e56]:
+          - rowgroup [ref=e68]:
+            - row [ref=e69]:
+              - columnheader "编号" [ref=e70]
+              - columnheader "公众号名" [ref=e72]
+              - columnheader "发布稿件名" [ref=e74]
+              - columnheader "发布时间" [ref=e76]
+              - columnheader "审核完成稿件名" [ref=e78]
+              - columnheader "审核完成时间" [ref=e80]
+              - columnheader "结果" [ref=e82]
+              - columnheader "状态" [ref=e84]
+              - columnheader "创建时间" [ref=e86]
+              - columnheader "操作" [ref=e88]
+        - generic [ref=e93]:
+          - table:
+            - rowgroup
+          - paragraph [ref=e551]: 任务类型「稿件比对」 + 账号「另一个很长的公众号名称用于测试省略」 条件下没有结论，可改选或恢复为「全部」
+      - generic [ref=e486]:
+        - generic [ref=e487]: 共 0 条
+        - generic [ref=e490] [cursor=pointer]:
+          - generic:
+            - combobox [ref=e492]
+            - generic [ref=e493]: 20条/页
+        - button "上一页" [disabled] [ref=e498]
+        - list [ref=e499]:
+          - listitem "第 1 页" [ref=e500]: "1"
+        - button "下一页" [disabled] [ref=e501]
+  - generic [ref=e6]:
+    - generic "Toggle devtools panel" [ref=e7] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=e13] [cursor=pointer]
+  - tooltip "稿件比对" [ref=e552]:
+    - listbox "任务类型" [ref=e506]:
+      - option "全部" [ref=e507] [cursor=pointer]
+      - option "稿件比对" [selected] [ref=e508] [cursor=pointer]
+      - option "历史流程" [ref=e509] [cursor=pointer]

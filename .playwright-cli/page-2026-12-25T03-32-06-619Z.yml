@@ -1,0 +1,47 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - navigation "页面导航" [ref=f13e3]:
+      - link "结论列表" [ref=f13e4] [cursor=pointer]:
+        - /url: /match-results
+      - link "定时任务" [ref=f13e5] [cursor=pointer]:
+        - /url: /scheduled-tasks
+    - generic [ref=f13e6]:
+      - banner [ref=f13e7]:
+        - generic [ref=f13e9]:
+          - generic [ref=f13e10]: 任务类型
+          - generic [ref=f13e12] [cursor=pointer]:
+            - generic:
+              - combobox "按任务类型筛选" [ref=f13e14]
+              - generic [ref=f13e15]: 全部
+        - generic [ref=f13e20]:
+          - button "刷新" [disabled]
+          - button "新建任务" [ref=f13e21] [cursor=pointer]
+      - generic [ref=f13e24]:
+        - table [ref=f13e26]:
+          - rowgroup [ref=f13e36]:
+            - row [ref=f13e37]:
+              - columnheader "编号" [ref=f13e38]
+              - columnheader "名称" [ref=f13e40]
+              - columnheader "任务类型" [ref=f13e42]
+              - columnheader "账号" [ref=f13e44]
+              - columnheader "任务规则" [ref=f13e46]
+              - columnheader "启用" [ref=f13e48]
+              - columnheader "上次触发" [ref=f13e50]
+              - columnheader "操作" [ref=f13e52]
+        - generic [ref=f13e57]:
+          - table:
+            - rowgroup
+          - paragraph [ref=f13e79]: 正在加载…
+      - generic [ref=f13e85]:
+        - generic [ref=f13e86]: 共 0 条
+        - generic [ref=f13e89] [cursor=pointer]:
+          - generic:
+            - combobox [ref=f13e91]
+            - generic [ref=f13e92]: 20条/页
+        - button "上一页" [disabled] [ref=f13e97]
+        - list [ref=f13e98]:
+          - listitem "第 1 页" [ref=f13e99]: "1"
+        - button "下一页" [disabled] [ref=f13e100]
+  - generic [ref=f13e101]:
+    - generic "Toggle devtools panel" [ref=f13e102] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f13e108] [cursor=pointer]
