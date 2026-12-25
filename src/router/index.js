@@ -18,6 +18,17 @@ const routes = [
     name: 'scheduled-tasks',
     component: () => import('@/views/ScheduledTaskList.vue'),
   },
+  {
+    path: '/task-logs',
+    name: 'task-log-list',
+    component: () => import('@/views/TaskLogList.vue'),
+  },
+  {
+    path: '/task-logs/:id',
+    name: 'task-log-detail',
+    component: () => import('@/views/TaskLogDetail.vue'),
+    props: true,
+  },
   // 只读页面没有更好的落点，未知地址一律回列表
   { path: '/:pathMatch(.*)*', redirect: '/match-results' },
 ]

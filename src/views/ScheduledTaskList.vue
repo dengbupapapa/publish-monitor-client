@@ -152,6 +152,10 @@ function onFilterChange(value) {
   updateQuery({ jobType: value || '', page: 1 })
 }
 
+function goTaskLogs() {
+  router.push({ name: 'task-log-list' })
+}
+
 async function refresh() {
   await Promise.all([loadJobTypes(), load()])
 }
@@ -318,6 +322,7 @@ const emptyDescription = computed(() => {
         </div>
       </div>
       <div class="actions">
+        <el-button @click="goTaskLogs">任务日志</el-button>
         <el-button :loading="loading" @click="refresh">刷新</el-button>
         <el-button type="primary" @click="openCreate">新建任务</el-button>
       </div>

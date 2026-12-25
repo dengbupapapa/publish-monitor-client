@@ -32,7 +32,7 @@ export const KIND_LABELS = {
   added: '新增',
   removed: '删除',
   replaced: '修改',
-  speechRisky: '疑似不当言论',
+  speechRisky: '可疑言论',
   speechUnclear: '不确定的言论',
   nonBody: '非正文',
 }
