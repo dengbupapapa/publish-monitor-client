@@ -359,7 +359,7 @@ const columns = [
   { title: '结果', key: 'result', width: 240 },
   { title: '状态', key: 'status', width: 96 },
   { title: '创建时间', key: 'created_at', width: 170 },
-  { title: '详情', key: 'actions', width: 88 },
+  { title: '操作', key: 'actions', width: 88, fixed: 'right' },
 ]
 
 const RESULT_COLORS = {
@@ -516,7 +516,9 @@ function openDetail(record) {
         </template>
 
         <template v-else-if="column.key === 'reference'">
-          <span v-if="record.reference && record.reference.title">{{ record.reference.title }}</span>
+          <span v-if="record.reference && record.reference.title" :title="record.reference.title">
+            {{ record.reference.title }}
+          </span>
           <span v-else class="placeholder">未找到审核完成稿件</span>
         </template>
 
@@ -525,7 +527,7 @@ function openDetail(record) {
             :href="record.input.business_id"
             target="_blank"
             rel="noopener noreferrer"
-            :title="record.input.business_id"
+            :title="record.input.title || '（无标题）'"
           >
             {{ record.input.title || '（无标题）' }}
           </a>
