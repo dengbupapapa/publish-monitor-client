@@ -304,13 +304,16 @@ const emptyDescription = computed(() => {
   <div class="page">
     <header class="page-head">
       <div class="filters">
-        <a-select
-          :value="state.jobType"
-          :options="jobTypeFilterOptions"
-          class="type-filter"
-          aria-label="按任务类型筛选"
-          @change="onFilterChange"
-        />
+        <div class="filter-field">
+          <span class="filter-label">任务类型</span>
+          <a-select
+            :value="state.jobType"
+            :options="jobTypeFilterOptions"
+            class="type-filter"
+            aria-label="按任务类型筛选"
+            @change="onFilterChange"
+          />
+        </div>
       </div>
       <div class="actions">
         <a-button :loading="loading" @click="refresh">刷新</a-button>
@@ -458,6 +461,18 @@ const emptyDescription = computed(() => {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.filter-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  color: var(--pm-muted);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .type-filter {

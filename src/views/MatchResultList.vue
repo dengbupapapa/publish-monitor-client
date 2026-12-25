@@ -439,30 +439,39 @@ function openDetail(record) {
   <div class="page">
     <header class="page-head">
       <div class="filters">
-        <a-select
-          :value="state.jobType"
-          class="dimension-filter"
-          :options="jobTypeOptions"
-          aria-label="任务类型"
-          @change="onJobTypeChange"
-        />
-        <a-select
-          :value="state.bizScope"
-          class="dimension-filter"
-          :options="bizScopeOptions"
-          aria-label="账号"
-          @change="onBizScopeChange"
-        />
-        <a-input-search
-          :value="keywordInput"
-          class="keyword-filter"
-          placeholder="按稿件名检索"
-          aria-label="关键词检索"
-          allow-clear
-          :maxlength="KEYWORD_MAX_LENGTH"
-          @update:value="onKeywordValue"
-          @search="commitKeyword"
-        />
+        <div class="filter-field">
+          <span class="filter-label">任务类型</span>
+          <a-select
+            :value="state.jobType"
+            class="dimension-filter"
+            :options="jobTypeOptions"
+            aria-label="任务类型"
+            @change="onJobTypeChange"
+          />
+        </div>
+        <div class="filter-field">
+          <span class="filter-label">公众号名</span>
+          <a-select
+            :value="state.bizScope"
+            class="dimension-filter"
+            :options="bizScopeOptions"
+            aria-label="公众号名"
+            @change="onBizScopeChange"
+          />
+        </div>
+        <div class="filter-field">
+          <span class="filter-label">搜索</span>
+          <a-input-search
+            :value="keywordInput"
+            class="keyword-filter"
+            placeholder="按稿件名检索"
+            aria-label="搜索"
+            allow-clear
+            :maxlength="KEYWORD_MAX_LENGTH"
+            @update:value="onKeywordValue"
+            @search="commitKeyword"
+          />
+        </div>
         <a-checkbox
           :checked="attentionOnly"
           class="scope-filter"
@@ -611,6 +620,20 @@ function openDetail(record) {
   gap: 16px;
   flex-shrink: 0;
   flex-wrap: wrap;
+  /* flex-shrink: 0 下不加宽度上限不会换行，而是整块向左溢出被页头裁切 */
+  max-width: 100%;
+}
+
+.filter-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  color: var(--pm-muted);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .scope-filter {
