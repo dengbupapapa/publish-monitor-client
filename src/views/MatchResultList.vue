@@ -575,7 +575,11 @@ function openDetail(record) {
           </template>
 
           <template v-else-if="column.key === 'result'">
-            <span v-if="record.result.tone === 'same'" class="summary-same">{{ record.result.text }}</span>
+            <span
+              v-if="record.result.tone === 'same' || record.result.tone === 'bodySame'"
+              class="summary-same"
+              >{{ record.result.text }}</span
+            >
             <span v-else-if="record.result.tone === 'counts'" class="summary">
               <span v-if="!record.result.parts.length">{{ record.result.text }}</span>
               <span

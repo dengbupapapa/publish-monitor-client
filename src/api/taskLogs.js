@@ -182,6 +182,95 @@ export function triggerLabel(value) {
 }
 
 /**
+ * 列表「运行概要」列的摘要项。
+ *
+ * 按「分析错误 → 分析警告 → 存储失败 → 运行失败」固定顺序返回有数据的项：
+ * - 分析错误（n）：`analysis_issues.errors` 为非空数组，`n` 为数组长度；
+ * - 分析警告（n）：`analysis_issues.warnings` 为非空数组，`n` 为数组长度；
+ * - 存储失败（n）：`persist_rejections.total` 为有限正数，`n` 为该总数；
+ * - 运行失败：`error` 去空白后非空，不带计数。
+ *
+ * 列表行返回的是原始 JSON 列，`null`、缺失或非对象一律按空处理，不抛错。
+ *
+ * @param {object|null|undefined} record 列表行
+ * @returns {Array<{key:string, label:string, count?:number}>}
+ */
+export function runSummaryItems(record) {
+  const row = record && typeof record === 'object' ? record : {}
+  const issues =
+    row.analysis_issues && typeof row.analysis_issues === 'object' ? row.analysis_issues : {}
+  const rejections =
+    row.persist_rejections && typeof row.persist_rejections === 'object'
+      ? row.persist_rejections
+      : {}
+
+  const errors = Array.isArray(issues.errors) ? issues.errors : []
+  const warnings = Array.isArray(issues.warnings) ? issues.warnings : []
+  const rejectedTotal = Number(rejections.total)
+  const errorText = typeof row.error === 'string' ? row.error.trim() : ''
+
+  const items = []
+  if (errors.length > 0) {
+    items.push({
+      key: 'analysis_errors',
+      label: `分析错误（${errors.length}）`,
+      count: errors.length,
+    })
+  }
+  if (warnings.length > 0) {
+    items.push({
+      key: 'analysis_warnings',
+      label: `分析警告（${warnings.length}）`,
+      count: warnings.length,
+    })
+  }
+  if (Number.isFinite(rejectedTotal) && rejectedTotal > 0) {
+    items.push({
+      key: 'persist_failures',
+      label: `存储失败（${rejectedTotal}）`,
+      count: rejectedTotal,
+    })
+  }
+  if (errorText) {
+    items.push({ key: 'run_failed', label: '运行失败' })
+  }
+  return items
+}
+
+/**
+ * 判断单个取值是否有内容。
+ *
+ * `null` / `undefined`、空白字符串、空数组、递归后无有效值的对象视为空；
+ * 有限数字（含 0）、布尔值与非空数组视为有值。
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+function hasMeaningfulValue(value) {
+  if (value === null || value === undefined) return false
+  if (typeof value === 'string') return value.trim() !== ''
+  if (typeof value === 'number') return Number.isFinite(value)
+  if (typeof value === 'boolean') return true
+  if (Array.isArray(value)) return value.length > 0
+  if (typeof value === 'object') return Object.values(value).some(hasMeaningfulValue)
+  return false
+}
+
+/**
+ * 参数快照是否有可展示的数据：对象存在且任意键有值。
+ *
+ * `{ params: {}, cron: null }` 这类所有键都为空值的快照视为无数据；
+ * 包含 `origin`、`thread_id` 等任意有值键的快照视为有数据。
+ *
+ * @param {unknown} snapshot
+ * @returns {boolean}
+ */
+export function hasSnapshotData(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return false
+  return hasMeaningfulValue(snapshot)
+}
+
+/**
  * 解析时间取值为毫秒时间戳；缺失或无法解析返回 null。
  *
  * @param {unknown} value

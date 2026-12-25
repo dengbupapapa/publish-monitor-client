@@ -166,7 +166,8 @@ const RESULT_TEXT = {
   pending: { text: '待核查', hint: '' },
   processing: { text: '核查中', hint: '' },
   failed: { text: '核查失败', hint: '核查未完成，没有产生差异记录' },
-  same: { text: '一致', hint: '' },
+  same: { text: '完全一致', hint: '' },
+  bodySame: { text: '正文一致', hint: '' },
 }
 
 function resultOf(tone) {
@@ -181,7 +182,7 @@ function resultOf(tone) {
  * 因此先看记录，再看匹配态，最后看核查状态，先命中者生效。
  *
  * @param {{matched?:number, status?:string, reference?:object|null, records?:Array}} record 列表条目
- * @returns {{tone:'counts'|'same'|'suspectedUnreviewed'|'notCompared'|'pending'|'processing'|'failed',
+ * @returns {{tone:'counts'|'same'|'bodySame'|'suspectedUnreviewed'|'notCompared'|'pending'|'processing'|'failed',
  *            parts:Array<{kind:string,count:number}>, text:string, hint:string}}
  */
 export function changeSummary(record = {}) {
@@ -209,7 +210,8 @@ export function changeSummary(record = {}) {
   if (status === 'pending') return resultOf('pending')
   if (status === 'processing') return resultOf('processing')
   if (status === 'failed') return resultOf('failed')
-  return resultOf('same')
+  // 记录全被排除为「非正文」时剩下的只是正文一致，与两侧无差异记录区分开
+  return resultOf(excludedOnly ? 'bodySame' : 'same')
 }
 
 /**

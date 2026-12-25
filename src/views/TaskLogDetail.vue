@@ -3,8 +3,13 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { isAbort } from '@/api/http'
-import { formatDuration, getTaskLog, statusLabel, triggerLabel } from '@/api/taskLogs'
-import { describeCronSafely } from '@/components/cron/cronText'
+import {
+  formatDuration,
+  getTaskLog,
+  hasSnapshotData,
+  statusLabel,
+  triggerLabel,
+} from '@/api/taskLogs'
 import { STATUS_COLORS } from '@/diff/constants'
 
 const props = defineProps({
@@ -65,13 +70,6 @@ function display(value) {
   return text || '—'
 }
 
-/** 长文本占位：保留原始换行，空白文本显示「—」。 */
-function textBlock(value) {
-  if (value === null || value === undefined) return '—'
-  const text = String(value)
-  return text.trim() ? text : '—'
-}
-
 function formatTime(value) {
   if (!value) return '—'
   const date = new Date(value)
@@ -95,63 +93,51 @@ const durationText = computed(() => {
 
 // ---- 参数快照 ----
 
-const snapshot = computed(() => {
-  const value = payload.value?.params_snapshot
-  return value && typeof value === 'object' ? value : null
+const snapshot = computed(() => payload.value?.params_snapshot)
+const showParamsSnapshot = computed(() => hasSnapshotData(snapshot.value))
+const paramsSnapshotText = computed(() =>
+  showParamsSnapshot.value ? JSON.stringify(snapshot.value, null, 2) : '',
+)
+
+// ---- 异常与诊断 ----
+
+const errorText = computed(() => {
+  const value = payload.value?.error
+  if (value === null || value === undefined) return ''
+  return typeof value === 'string' ? value : String(value)
 })
-
-const cronRaw = computed(() => {
-  const value = snapshot.value?.cron
-  return value === null || value === undefined ? '' : String(value).trim()
-})
-
-const cronDescription = computed(() => describeCronSafely(cronRaw.value))
-
-const paramsText = computed(() => {
-  const params = snapshot.value?.params
-  if (params === null || params === undefined) return ''
-  return JSON.stringify(params, null, 2)
-})
-
-// ---- 落库计数 ----
-
-const COUNT_FIELDS = [
-  { key: 'reference_snapshots', label: '参考侧快照数' },
-  { key: 'input_snapshots', label: '输入侧快照数' },
-  { key: 'match_results_created', label: '新建结论数' },
-  { key: 'match_results_superseded', label: '被取代结论数' },
-  { key: 'records', label: '差异记录数' },
-  { key: 'ranges', label: '差异区间数' },
-  { key: 'alignment', label: '对齐条目数' },
-  { key: 'objects', label: '差异对象数' },
-]
-
-const countItems = computed(() => {
-  const counts = payload.value?.counts && typeof payload.value.counts === 'object' ? payload.value.counts : {}
-  return COUNT_FIELDS.map((field) => ({
-    ...field,
-    value: Number(counts[field.key]) || 0,
-  }))
-})
-
-// ---- 列表型字段（空数组也要渲染区块，只显示「无」） ----
+const hasError = computed(() => errorText.value.trim() !== '')
 
 const matchResultIds = computed(() =>
   Array.isArray(payload.value?.match_result_ids) ? payload.value.match_result_ids : [],
 )
 
-const rejectedTotal = computed(() => Number(payload.value?.rejected?.total) || 0)
-
+const rejected = computed(() => {
+  const value = payload.value?.rejected
+  return value && typeof value === 'object' ? value : {}
+})
+const rejectedTotal = computed(() => {
+  const total = Number(rejected.value.total)
+  return Number.isFinite(total) && total > 0 ? total : 0
+})
 const rejectedItems = computed(() =>
-  Array.isArray(payload.value?.rejected?.items) ? payload.value.rejected.items : [],
+  Array.isArray(rejected.value.items) ? rejected.value.items : [],
 )
+const hasRejected = computed(() => rejectedTotal.value > 0 || rejectedItems.value.length > 0)
 
-const warnings = computed(() =>
-  Array.isArray(payload.value?.analysis_issues?.warnings) ? payload.value.analysis_issues.warnings : [],
-)
-
+const analysisIssues = computed(() => {
+  const value = payload.value?.analysis_issues
+  return value && typeof value === 'object' ? value : {}
+})
 const errors = computed(() =>
-  Array.isArray(payload.value?.analysis_issues?.errors) ? payload.value.analysis_issues.errors : [],
+  Array.isArray(analysisIssues.value.errors) ? analysisIssues.value.errors : [],
+)
+const warnings = computed(() =>
+  Array.isArray(analysisIssues.value.warnings) ? analysisIssues.value.warnings : [],
+)
+
+const diagnostics = computed(() =>
+  Array.isArray(payload.value?.diagnostics) ? payload.value.diagnostics : [],
 )
 </script>
 
@@ -218,10 +204,10 @@ const errors = computed(() =>
             <el-descriptions-item label="流程名称">
               {{ display(payload.job_name) }}
             </el-descriptions-item>
-            <el-descriptions-item label="账号">
+            <el-descriptions-item label="一级业务">
               {{ display(payload.biz_scope) }}
             </el-descriptions-item>
-            <el-descriptions-item label="账号编号">
+            <el-descriptions-item label="一级业务编号">
               {{ display(payload.biz_scope_id) }}
             </el-descriptions-item>
             <el-descriptions-item label="二级业务">
@@ -260,72 +246,32 @@ const errors = computed(() =>
           </el-descriptions>
         </section>
 
-        <section class="block">
-          <h2 class="block-title">失败原因与说明</h2>
-          <div class="text-row">
-            <span class="text-label">失败原因</span>
-            <pre class="text-block">{{ textBlock(payload.error) }}</pre>
-          </div>
-          <div class="text-row">
-            <span class="text-label">说明</span>
-            <pre class="text-block">{{ textBlock(payload.note) }}</pre>
-          </div>
-        </section>
-
-        <section class="block">
+        <section v-if="showParamsSnapshot" class="block">
           <h2 class="block-title">参数快照</h2>
-          <template v-if="snapshot">
-            <el-descriptions :column="1" border>
-              <el-descriptions-item label="任务名称">
-                {{ display(snapshot.schedule_name) }}
-              </el-descriptions-item>
-              <el-descriptions-item label="任务规则">
-                <div class="cron-cell">
-                  <span>{{ cronDescription || '—' }}</span>
-                  <span v-if="cronRaw && cronDescription !== cronRaw" class="cron-raw mono">
-                    {{ cronRaw }}
-                  </span>
-                </div>
-              </el-descriptions-item>
-              <el-descriptions-item label="流程参数">
-                <pre v-if="paramsText" class="code-block">{{ paramsText }}</pre>
-                <span v-else class="placeholder">—</span>
-              </el-descriptions-item>
-            </el-descriptions>
-          </template>
-          <p v-else class="empty-hint">无参数快照</p>
+          <pre class="code-block">{{ paramsSnapshotText }}</pre>
         </section>
 
-        <section class="block">
-          <h2 class="block-title">落库计数</h2>
-          <div class="count-grid">
-            <div v-for="item in countItems" :key="item.key" class="count-card">
-              <span class="count-label">{{ item.label }}</span>
-              <span class="count-value mono">{{ item.value }}</span>
-            </div>
-          </div>
+        <section v-if="hasError" class="block">
+          <h2 class="block-title">运行失败</h2>
+          <pre class="text-block">{{ errorText }}</pre>
         </section>
 
-        <section class="block">
-          <h2 class="block-title">匹配结论编号</h2>
-          <div v-if="matchResultIds.length" class="id-list">
-            <RouterLink
-              v-for="rid in matchResultIds"
-              :key="rid"
-              class="id-link mono"
-              :to="{ name: 'match-result-detail', params: { id: rid } }"
-            >
-              {{ rid }}
-            </RouterLink>
-          </div>
-          <p v-else class="empty-hint">无</p>
+        <section v-if="errors.length" class="block">
+          <h2 class="block-title">分析错误（{{ errors.length }}）</h2>
+          <ul class="issue-list issue-errors">
+            <li v-for="(item, index) in errors" :key="index">{{ item }}</li>
+          </ul>
         </section>
 
-        <section class="block">
-          <h2 class="block-title">被拒篇目</h2>
-          <div class="rejected-summary">
-            <span>总数：<span class="mono">{{ rejectedTotal }}</span></span>
-          </div>
+        <section v-if="warnings.length" class="block">
+          <h2 class="block-title">分析警告（{{ warnings.length }}）</h2>
+          <ul class="issue-list">
+            <li v-for="(item, index) in warnings" :key="index">{{ item }}</li>
+          </ul>
+        </section>
+
+        <section v-if="hasRejected" class="block">
+          <h2 class="block-title">存储失败（{{ rejectedTotal }}）</h2>
           <el-table v-if="rejectedItems.length" :data="rejectedItems" size="small" class="rejected-table">
             <el-table-column label="输入侧标识" min-width="220">
               <template #default="{ row }">
@@ -341,25 +287,27 @@ const errors = computed(() =>
               </template>
             </el-table-column>
           </el-table>
-          <p v-else class="empty-hint">无</p>
         </section>
 
-        <section class="block">
-          <h2 class="block-title">分析期问题</h2>
-          <div class="issue-group">
-            <span class="text-label">告警（{{ warnings.length }}）</span>
-            <ul v-if="warnings.length" class="issue-list">
-              <li v-for="(item, index) in warnings" :key="index">{{ item }}</li>
-            </ul>
-            <p v-else class="empty-hint">无</p>
+        <section v-if="matchResultIds.length" class="block">
+          <h2 class="block-title">匹配结论编号</h2>
+          <div class="id-list">
+            <RouterLink
+              v-for="rid in matchResultIds"
+              :key="rid"
+              class="id-link mono"
+              :to="{ name: 'match-result-detail', params: { id: rid } }"
+            >
+              {{ rid }}
+            </RouterLink>
           </div>
-          <div class="issue-group">
-            <span class="text-label">错误（{{ errors.length }}）</span>
-            <ul v-if="errors.length" class="issue-list issue-errors">
-              <li v-for="(item, index) in errors" :key="index">{{ item }}</li>
-            </ul>
-            <p v-else class="empty-hint">无</p>
-          </div>
+        </section>
+
+        <section v-if="diagnostics.length" class="block">
+          <h2 class="block-title">诊断数据</h2>
+          <ul class="issue-list">
+            <li v-for="(item, index) in diagnostics" :key="index">{{ item }}</li>
+          </ul>
         </section>
       </div>
     </div>
@@ -444,23 +392,8 @@ const errors = computed(() =>
   color: var(--pm-muted);
 }
 
-.text-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.text-label {
-  color: var(--pm-muted);
-  font-size: 13px;
-  white-space: nowrap;
-  padding-top: 4px;
-}
-
 .text-block {
   margin: 0;
-  flex: 1;
-  min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--pm-line);
   border-radius: 4px;
@@ -472,54 +405,19 @@ const errors = computed(() =>
   word-break: break-word;
 }
 
-.cron-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cron-raw {
-  color: var(--pm-muted);
-  font-size: 12px;
-}
-
 .code-block {
   margin: 0;
   max-height: 320px;
   overflow: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--pm-line);
+  border-radius: 4px;
+  background: var(--pm-panel);
   font-family: ui-monospace, Consolas, 'Courier New', monospace;
   font-size: 12px;
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-word;
-}
-
-.count-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
-}
-
-.count-card {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--pm-line);
-  border-radius: 4px;
-  background: var(--pm-panel);
-}
-
-.count-label {
-  color: var(--pm-muted);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.count-value {
-  font-size: 15px;
-  font-weight: 600;
 }
 
 .id-list {
@@ -538,11 +436,6 @@ const errors = computed(() =>
   text-decoration: underline;
 }
 
-.rejected-summary {
-  font-size: 13px;
-  color: var(--pm-muted);
-}
-
 .rejected-table {
   width: 100%;
 }
@@ -557,12 +450,6 @@ const errors = computed(() =>
   word-break: break-word;
 }
 
-.issue-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .issue-list {
   margin: 0;
   padding-left: 20px;
@@ -574,11 +461,5 @@ const errors = computed(() =>
 
 .issue-errors {
   color: #cf1322;
-}
-
-.empty-hint {
-  margin: 0;
-  color: var(--pm-muted);
-  font-size: 13px;
 }
 </style>

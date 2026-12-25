@@ -157,7 +157,7 @@ test('changeSummary 新类别排在原方向之后', () => {
   ])
 })
 
-test('changeSummary 全部记录均为非正文时落到一致', () => {
+test('changeSummary 全部记录均为非正文时落到正文一致', () => {
   const result = changeSummary(
     item({
       records: [
@@ -166,9 +166,22 @@ test('changeSummary 全部记录均为非正文时落到一致', () => {
       ],
     }),
   )
-  assert.equal(result.tone, 'same')
-  assert.equal(result.text, '一致')
+  assert.equal(result.tone, 'bodySame')
+  assert.equal(result.text, '正文一致')
   assert.deepEqual(result.parts, [])
+})
+
+test('changeSummary 非正文记录带言论判定时仍计数而非正文一致', () => {
+  const result = changeSummary(
+    item({
+      records: [
+        { change_kind: 'added', non_body_type: 'other', speech: 'risky' },
+        { change_kind: 'added', non_body_type: 'other', speech: 'safe' },
+      ],
+    }),
+  )
+  assert.equal(result.tone, 'counts')
+  assert.deepEqual(result.parts, [{ kind: 'speechRisky', count: 1 }])
 })
 
 test('buildRecordViews 按统一类别改标并透传言论原因', () => {
@@ -249,10 +262,10 @@ test('changeSummary 未完成的核查状态各自成档', () => {
   assert.equal(changeSummary(item({ status: 'failed' })).tone, 'failed')
 })
 
-test('changeSummary 仅匹配成功且已完成且无记录才是一致', () => {
+test('changeSummary 仅匹配成功且已完成且无记录才是完全一致', () => {
   const result = changeSummary(item())
   assert.equal(result.tone, 'same')
-  assert.equal(result.text, '一致')
+  assert.equal(result.text, '完全一致')
   assert.deepEqual(result.parts, [])
 })
 

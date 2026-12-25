@@ -12,6 +12,7 @@ import {
   DEFAULT_LIMIT,
   formatDuration,
   getTaskLog,
+  hasSnapshotData,
   JOB_TYPE_MAX_LENGTH,
   listRunBizNameOptions,
   listRunBizScopeOptions,
@@ -25,6 +26,7 @@ import {
   normalizeJobType,
   normalizeStatus,
   pageToPageNum,
+  runSummaryItems,
   statusLabel,
   triggerLabel,
 } from './taskLogs.js'
@@ -146,6 +148,84 @@ test('formatDuration 处理零时长、不足 1 秒与无效输入', () => {
   assert.equal(formatDuration('not-a-date', '2026-12-25T12:00:00'), '')
   assert.equal(formatDuration('2026-12-25T12:00:00', 'not-a-date'), '')
   assert.equal(formatDuration('2026-12-25T12:10:00', '2026-12-25T12:00:00'), '')
+})
+
+test('runSummaryItems 按四类固定顺序只返回有数据的项', () => {
+  assert.deepEqual(
+    runSummaryItems({
+      analysis_issues: { errors: ['e1', 'e2'], warnings: ['w1'] },
+      persist_rejections: { total: 3, items: [] },
+      error: 'boom',
+    }),
+    [
+      { key: 'analysis_errors', label: '分析错误（2）', count: 2 },
+      { key: 'analysis_warnings', label: '分析警告（1）', count: 1 },
+      { key: 'persist_failures', label: '存储失败（3）', count: 3 },
+      { key: 'run_failed', label: '运行失败' },
+    ],
+  )
+})
+
+test('runSummaryItems 只收录有数据的项，计数为 0 或空白不展示', () => {
+  assert.deepEqual(
+    runSummaryItems({
+      analysis_issues: { errors: [], warnings: ['w1'] },
+      persist_rejections: { total: 0 },
+      error: '   ',
+    }),
+    [{ key: 'analysis_warnings', label: '分析警告（1）', count: 1 }],
+  )
+  assert.deepEqual(
+    runSummaryItems({ persist_rejections: { total: 2 }, error: 'failed\nline2' }),
+    [
+      { key: 'persist_failures', label: '存储失败（2）', count: 2 },
+      { key: 'run_failed', label: '运行失败' },
+    ],
+  )
+})
+
+test('runSummaryItems 对空值、缺失与非对象容错为空数组', () => {
+  assert.deepEqual(runSummaryItems(null), [])
+  assert.deepEqual(runSummaryItems(undefined), [])
+  assert.deepEqual(runSummaryItems({}), [])
+  assert.deepEqual(
+    runSummaryItems({
+      analysis_issues: null,
+      persist_rejections: 'bad',
+      error: '   ',
+    }),
+    [],
+  )
+  assert.deepEqual(
+    runSummaryItems({
+      analysis_issues: { errors: 'not-array', warnings: null },
+      persist_rejections: { total: -1 },
+      error: { message: 'x' },
+    }),
+    [],
+  )
+  assert.deepEqual(
+    runSummaryItems({ persist_rejections: { total: 'NaN' } }),
+    [],
+  )
+})
+
+test('hasSnapshotData 任一键有值即为有数据', () => {
+  assert.equal(hasSnapshotData({ params: { biz: 'A' } }), true)
+  assert.equal(hasSnapshotData({ params: {}, cron: '0 9 * * *' }), true)
+  assert.equal(hasSnapshotData({ params: {}, cron: null, origin: 'local' }), true)
+  assert.equal(hasSnapshotData({ target_date: '2026-12-25' }), true)
+  assert.equal(hasSnapshotData({ params: { nested: { value: 0 } } }), true)
+})
+
+test('hasSnapshotData 对缺失、空对象与全空值对象返回 false', () => {
+  assert.equal(hasSnapshotData(null), false)
+  assert.equal(hasSnapshotData(undefined), false)
+  assert.equal(hasSnapshotData({}), false)
+  assert.equal(hasSnapshotData([]), false)
+  assert.equal(hasSnapshotData('text'), false)
+  assert.equal(hasSnapshotData({ params: {}, cron: null, schedule_name: '' }), false)
+  assert.equal(hasSnapshotData({ params: { a: null, b: '  ', c: [], d: {} } }), false)
 })
 
 /** 记录请求的假适配器：把 axios 最终交给传输层的 config 收起来，统一回 `{code:200}` 信封。 */

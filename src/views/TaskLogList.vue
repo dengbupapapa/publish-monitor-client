@@ -16,6 +16,7 @@ import {
   normalizeBizType,
   normalizeJobType,
   normalizeStatus,
+  runSummaryItems,
   STATUS_LABELS,
   STATUS_VALUES,
   statusLabel,
@@ -331,9 +332,10 @@ const columns = [
   { title: '序号', key: 'ordinal', width: 72 },
   { title: '编号', key: 'id', width: 96 },
   { title: '状态', key: 'status', width: 96 },
+  { title: '运行概要', key: 'run_summary', width: 160 },
   { title: '触发方式', key: 'trigger', width: 96 },
   { title: '任务类型', key: 'job_type', minWidth: 180 },
-  { title: '账号', key: 'biz_scope', width: 150 },
+  { title: '一级业务', key: 'biz_scope', width: 150 },
   { title: '开始时间', key: 'started_at', width: 170 },
   { title: '结束时间', key: 'finished_at', width: 170 },
   { title: '运行时长', key: 'duration', width: 110 },
@@ -346,6 +348,7 @@ const rows = computed(() =>
   pageData.value.rows.map((record, index) => ({
     ...record,
     ordinal: (pageData.value.page - 1) * pageData.value.size + index + 1,
+    summary: runSummaryItems(record),
   })),
 )
 
@@ -404,7 +407,7 @@ const emptyDescription = computed(() => {
     if (state.value.jobType) {
       conditions.push(`任务类型「${jobTypeDisplayName(state.value.jobType)}」`)
     }
-    if (state.value.bizScope) conditions.push(`账号「${state.value.bizScope}」`)
+    if (state.value.bizScope) conditions.push(`一级业务「${state.value.bizScope}」`)
     if (state.value.bizType) conditions.push(`二级业务「${state.value.bizType}」`)
     if (state.value.bizName) conditions.push(`三级业务「${state.value.bizName}」`)
     return `${conditions.join(' + ')} 条件下没有日志，可改选或恢复为「全部」`
@@ -462,11 +465,11 @@ function openDetail(record) {
           </el-select>
         </div>
         <div class="filter-field">
-          <span class="filter-label">账号</span>
+          <span class="filter-label">一级业务</span>
           <el-select
             :model-value="state.bizScope"
             class="dimension-filter"
-            aria-label="账号"
+            aria-label="一级业务"
             :empty-values="[null, undefined]"
             filterable
             @change="onBizScopeChange"
@@ -562,6 +565,21 @@ function openDetail(record) {
             <el-tag :type="STATUS_COLORS[record.status] || 'info'">
               {{ statusText(record.status) }}
             </el-tag>
+          </template>
+
+          <template v-else-if="column.key === 'run_summary'">
+            <div v-if="record.summary.length" class="run-summary">
+              <span
+                v-for="item in record.summary"
+                :key="item.key"
+                class="run-summary-item"
+                :class="`run-summary-${item.key}`"
+                :title="item.key === 'run_failed' ? record.error : undefined"
+              >
+                {{ item.label }}
+              </span>
+            </div>
+            <span v-else class="placeholder">—</span>
           </template>
 
           <template v-else-if="column.key === 'trigger'">
@@ -702,6 +720,28 @@ function openDetail(record) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.run-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.run-summary-item {
+  white-space: nowrap;
+}
+
+.run-summary-analysis_errors,
+.run-summary-run_failed {
+  color: #cf1322;
+}
+
+.run-summary-analysis_warnings,
+.run-summary-persist_failures {
+  color: #d48806;
 }
 
 .table-pagination {

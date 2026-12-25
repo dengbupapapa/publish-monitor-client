@@ -46,6 +46,11 @@ const decorate = (record, index) =>
     ? { ...record, ...SPEECH_SAMPLES[index] }
     : record
 
+// 设 STUB_NON_BODY_ONLY=1 时：首行（匹配成功、已完成）的记录全部改标为非正文，
+// 第二行的记录置空，分别用于验收「正文一致」与「完全一致」；缺省不改样本。
+// 计数态需另看后续行，故验收三种一致/差异形态时配合 STUB_TOTAL_ROWS>=4。
+const NON_BODY_ONLY = process.env.STUB_NON_BODY_ONLY === '1'
+
 const TOTAL_ROWS = Math.max(FIXTURES.length, Number(process.env.STUB_TOTAL_ROWS) || FIXTURES.length)
 
 // 列表行按真实接口的条目形状拼：记录只带变化方向，够 `changeSummary` 出计数。
@@ -81,7 +86,14 @@ const rows = Array.from({ length: TOTAL_ROWS }, (_, index) => {
       title: page.article.input_title,
       source_post_time: mode === 1 ? '2026-11-23T12:00:00' : '2026-11-23T09:00:00',
     },
-    records: mode === 2 ? [] : page.records.map((record, recordIndex) => ({ ...decorate(record, recordIndex), change_kind: record.change_kind })),
+    records:
+      mode === 2 || (NON_BODY_ONLY && index === 1)
+        ? []
+        : page.records.map((record, recordIndex) => {
+            const decorated = { ...decorate(record, recordIndex), change_kind: record.change_kind }
+            if (!NON_BODY_ONLY || index !== 0) return decorated
+            return { ...decorated, non_body_type: 'other', speech: 'safe', speech_reason: '' }
+          }),
   }
 })
 
